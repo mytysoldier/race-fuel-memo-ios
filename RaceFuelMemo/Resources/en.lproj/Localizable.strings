@@ -595,3 +595,9 @@
 
 "race_detail.companion.description" = "Plan your fueling in Running Race Mate and use ランの足あと for notifications during your run. Set notification times separately; plans are not shared between the apps.";
 "race_detail.companion.link" = "View ランの足あと on the App Store";
+
+"creation.save_help.title" = "Before saving";
+"creation.save_help.name" = "Return to race details and enter a race name";
+"creation.save_help.target" = "Return to pace and enter a goal time";
+"creation.fueling.simple_title" = "Suggested gel stops (free)";
+"creation.fueling.simple_help" = "Suggested stops are calculated from the number of gels and race distance. Remove gels if you do not need them.";

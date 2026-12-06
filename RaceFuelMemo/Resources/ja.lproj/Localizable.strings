@@ -134,3 +134,9 @@
 
 "race_detail.companion.description" = "補給の計画はRunning Race Mate、走行中の補給通知は「ランの足あと」で。通知時刻は別途設定し、計画データは連携されません。";
 "race_detail.companion.link" = "ランの足あとをApp Storeで見る";
+
+"creation.save_help.title" = "保存するには";
+"creation.save_help.name" = "大会情報に戻ってレース名を入力";
+"creation.save_help.target" = "ペースに戻って目標タイムを入力";
+"creation.fueling.simple_title" = "ジェルを使った補給の目安（無料）";
+"creation.fueling.simple_help" = "ジェルの数とレース距離から補給地点の目安を計算します。不要な場合はジェルを削除できます。";

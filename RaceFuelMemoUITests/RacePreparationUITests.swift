@@ -106,6 +106,23 @@ final class RacePreparationUITests: XCTestCase {
         screenshot("japanese-race-list")
     }
 
+    func testMissingNameCanBeFixedFromReview() {
+        app.launchArguments.removeAll { $0 == "--pro-ui-testing" }
+        app.launch()
+        XCTAssertTrue(app.navigationBars["レース一覧"].waitForExistence(timeout: 20))
+        tap(app.buttons["races.add"])
+        for _ in 0..<5 { tap(app.buttons["creation.next"]) }
+        XCTAssertFalse(app.buttons["creation.save"].isEnabled)
+        tap(app.buttons["creation.fixName"])
+        XCTAssertTrue(app.staticTexts["creation.step"].label.contains("大会情報"))
+        tap(app.textFields["creation.name"])
+        app.textFields["creation.name"].typeText("First race")
+        tap(app.buttons["creation.keyboardDone"])
+        for _ in 0..<5 { tap(app.buttons["creation.next"]) }
+        tap(app.buttons["creation.save"])
+        XCTAssertTrue(app.staticTexts["First race"].waitForExistence(timeout: 10))
+    }
+
     func testGuidedCreationPersistsAndLeadsToRaceCard() {
         app.launch()
         tap(app.buttons["races.add"])
