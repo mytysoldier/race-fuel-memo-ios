@@ -592,3 +592,6 @@
 
 "次のレース計画を複製" = "Duplicate for the next race";
 "現在の振り返りを保存してから、独立した計画を作成します。" = "Save this review, then create an independent plan.";
+
+"race_detail.companion.description" = "Plan your fueling in Running Race Mate and use ランの足あと for notifications during your run. Set notification times separately; plans are not shared between the apps.";
+"race_detail.companion.link" = "View ランの足あと on the App Store";
