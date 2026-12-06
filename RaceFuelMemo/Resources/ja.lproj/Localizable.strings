@@ -131,3 +131,6 @@
 "template.default_name" = "%@の設定";
 "template.item_quantity" = "%d個・%@";
 "list.separator" = "、";
+
+"race_detail.companion.description" = "補給の計画はRunning Race Mate、走行中の補給通知は「ランの足あと」で。通知時刻は別途設定し、計画データは連携されません。";
+"race_detail.companion.link" = "ランの足あとをApp Storeで見る";

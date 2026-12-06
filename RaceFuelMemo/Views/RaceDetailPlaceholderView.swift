@@ -238,6 +238,18 @@ struct RaceDetailView: View {
                 }
             }
 
+            Section {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("race_detail.companion.description")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    Link(destination: URL(string: "https://apps.apple.com/jp/app/id6809106831")!) {
+                        Label("race_detail.companion.link", systemImage: "arrow.up.right.square")
+                    }
+                    .accessibilityIdentifier("raceDetail.fuelTimerStoreLink")
+                }
+            }
+
             Section(String(localized: "race_detail.section.checklist")) {
                 ForEach(currentRacePlan.checklistItems.sorted(by: { $0.order < $1.order })) { checklistItem in
                     VStack(alignment: .leading, spacing: 4) {
