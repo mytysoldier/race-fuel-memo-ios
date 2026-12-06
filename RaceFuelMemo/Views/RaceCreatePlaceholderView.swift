@@ -147,6 +147,22 @@ struct RaceCreatePlaceholderView: View {
                         memoSection
                         outputSection
 
+                        if !canSave {
+                            formSection("creation.save_help.title") {
+                                if trimmedRaceName.isEmpty {
+                                    Button("creation.save_help.name") { select(.basic) }
+                                        .accessibilityIdentifier("creation.fixName")
+                                }
+                                if !hasValidTargetTime {
+                                    Button("creation.save_help.target") { select(.pace) }
+                                        .accessibilityIdentifier("creation.fixTarget")
+                                }
+                                if hasValidTargetTime, let error = RaceCheckpointValidator.error(for: draftRacePlan) {
+                                    validationMessage(error)
+                                }
+                            }
+                        }
+
                         HStack {
                             Spacer()
                             Button(action: saveRacePlan) {
@@ -407,8 +423,11 @@ struct RaceCreatePlaceholderView: View {
     private var fuelingSection: some View {
         formSection("race_create.section.fueling") {
             if fuelingEvents.isEmpty {
-                Text("従来の補給ジェル")
+                Text("creation.fueling.simple_title")
                     .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text("creation.fueling.simple_help")
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
                 ForEach($gels) { $gel in
                     HStack {
