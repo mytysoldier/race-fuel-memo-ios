@@ -123,6 +123,33 @@ final class RacePreparationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["First race"].waitForExistence(timeout: 10))
     }
 
+    func testInvalidDistanceCanBeFixedFromReview() {
+        app.launchArguments.removeAll { $0 == "--pro-ui-testing" }
+        app.launch()
+        XCTAssertTrue(app.navigationBars["レース一覧"].waitForExistence(timeout: 20))
+        tap(app.buttons["races.add"])
+        tap(app.textFields["creation.name"])
+        app.textFields["creation.name"].typeText("Distance race")
+        tap(app.buttons["creation.keyboardDone"])
+        tap(app.switches["任意の距離を指定"])
+        let distance = app.textFields["creation.customDistance"]
+        tap(distance)
+        distance.press(forDuration: 1.2)
+        if app.menuItems["すべてを選択"].waitForExistence(timeout: 2) {
+            app.menuItems["すべてを選択"].tap()
+            distance.typeText("201")
+        } else {
+            XCTFail("距離を選択できませんでした")
+            return
+        }
+        tap(app.buttons["creation.keyboardDone"])
+        for _ in 0..<5 { tap(app.buttons["creation.next"]) }
+        XCTAssertFalse(app.buttons["creation.save"].isEnabled)
+        tap(app.buttons["creation.fixDistance"])
+        XCTAssertTrue(app.staticTexts["creation.step"].label.contains("大会情報"))
+        XCTAssertTrue(distance.exists)
+    }
+
     func testGuidedCreationPersistsAndLeadsToRaceCard() {
         app.launch()
         tap(app.buttons["races.add"])

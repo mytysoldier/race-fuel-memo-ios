@@ -140,3 +140,5 @@
 "creation.save_help.target" = "ペースに戻って目標タイムを入力";
 "creation.fueling.simple_title" = "ジェルを使った補給の目安（無料）";
 "creation.fueling.simple_help" = "ジェルの数とレース距離から補給地点の目安を計算します。不要な場合はジェルを削除できます。";
+
+"creation.save_help.distance" = "大会情報に戻って距離を1〜200kmに修正";
