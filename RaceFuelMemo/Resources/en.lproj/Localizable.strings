@@ -601,3 +601,5 @@
 "creation.save_help.target" = "Return to pace and enter a goal time";
 "creation.fueling.simple_title" = "Suggested gel stops (free)";
 "creation.fueling.simple_help" = "Suggested stops are calculated from the number of gels and race distance. Remove gels if you do not need them.";
+
+"creation.save_help.distance" = "Return to race details and enter a distance between 1 and 200 km";

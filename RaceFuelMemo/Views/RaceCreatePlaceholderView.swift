@@ -157,6 +157,10 @@ struct RaceCreatePlaceholderView: View {
                                     Button("creation.save_help.target") { select(.pace) }
                                         .accessibilityIdentifier("creation.fixTarget")
                                 }
+                                if !selectedDistanceKm.isFinite || !(1...200).contains(selectedDistanceKm) {
+                                    Button("creation.save_help.distance") { select(.basic) }
+                                        .accessibilityIdentifier("creation.fixDistance")
+                                }
                                 if hasValidTargetTime, let error = RaceCheckpointValidator.error(for: draftRacePlan) {
                                     validationMessage(error)
                                 }
@@ -370,6 +374,7 @@ struct RaceCreatePlaceholderView: View {
                     format: .number.precision(.fractionLength(0...4))
                 )
                 .keyboardType(.decimalPad)
+                .accessibilityIdentifier("creation.customDistance")
             }
         }
     }
