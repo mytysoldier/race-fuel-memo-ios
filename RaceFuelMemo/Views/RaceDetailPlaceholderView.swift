@@ -10,6 +10,7 @@ struct RaceDetailView: View {
     @State private var isShowingChecklistEditor = false
     @State private var isShowingActivitiesEditor = false
     @State private var isShowingFuelingReview = false
+    @State private var isShowingRaceDay = false
     @State private var duplicateDraft: RacePlan?
     @State private var isShowingReuse = false
     @State private var isShowingSaveTemplate = false
@@ -291,6 +292,19 @@ struct RaceDetailView: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
 
+            Section("Race Day") {
+                if let session = RaceDayStore().session, session.raceID == currentRacePlan.id, session.status != .finished {
+                    Button { isShowingRaceDay = true } label: {
+                        Label("Race Dayを開く", systemImage: "figure.run")
+                    }
+                    .accessibilityIdentifier("pro.raceDay")
+                } else {
+                    ProFeatureButton(feature: .raceDay, title: "Race Dayを開く", systemImage: "figure.run") {
+                        isShowingRaceDay = true
+                    }
+                }
+            }
+
             Section("Race Card") {
                 ProFeatureButton(feature: .raceCard, title: "画像・PDF・ペースバンド出力", systemImage: "square.and.arrow.up") {
                     isShowingPreparationOutput = true
@@ -371,6 +385,9 @@ struct RaceDetailView: View {
                         }
                     }
             }
+        }
+        .sheet(isPresented: $isShowingRaceDay) {
+            RaceDayView(plan: currentRacePlan)
         }
         .sheet(isPresented: $isShowingFuelingReview) {
             FuelingReviewView(plan: currentRacePlan) { entries in

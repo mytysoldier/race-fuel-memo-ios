@@ -7,26 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-        8A1A00F02DFF000200000001 = {isa = PBXBuildFile; fileRef = 8A1A00F12DFF000200000001; };
-        8A1A00F22DFF000200000001 = {isa = PBXBuildFile; fileRef = 8A1A00F32DFF000200000001; };
-        8A1A00E02DFF000200000001 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00E12DFF000200000001; };
-        8A1A00E22DFF000200000001 /* ProStoreKitClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00E32DFF000200000001; };
-        8A1A00E42DFF000200000001 /* ProStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00E52DFF000200000001; };
-        8A1A00E62DFF000200000001 /* ProStoreKitIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00E72DFF000200000001; };
-        8A1A00E82DFF000200000001 /* RunningRaceMate.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 8A1A00E92DFF000200000001; };
-        8A1A00C02DFF000200000001 = {isa = PBXBuildFile; fileRef = 8A1A00C12DFF000200000001; };
-        8A1A00C22DFF000200000001 = {isa = PBXBuildFile; fileRef = 8A1A00C32DFF000200000001; };
-        8A1A00C42DFF000200000001 = {isa = PBXBuildFile; fileRef = 8A1A00C52DFF000200000001; };
-        8A1A00C62DFF000200000001 = {isa = PBXBuildFile; fileRef = 8A1A00C72DFF000200000001; };
-        8A1A00C82DFF000200000001 = {isa = PBXBuildFile; fileRef = 8A1A00C92DFF000200000001; };
-        8A1A00B02DFF000200000001 /* RaceCardDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00B12DFF000200000001 /* RaceCardDocument.swift */; };
-        8A1A00B22DFF000200000001 /* RaceCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00B32DFF000200000001 /* RaceCardRenderer.swift */; };
-        8A1A00B42DFF000200000001 /* RaceCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00B52DFF000200000001 /* RaceCardView.swift */; };
-        8A1A00B62DFF000200000001 /* RaceCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00B72DFF000200000001 /* RaceCardTests.swift */; };
-        8A1A00A02DFF000200000001 /* RacePlanTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00A12DFF000200000001 /* RacePlanTemplate.swift */; };
-        8A1A00A22DFF000200000001 /* RacePlanTemplateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00A32DFF000200000001 /* RacePlanTemplateStore.swift */; };
-        8A1A00A42DFF000200000001 /* RacePlanTemplatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00A52DFF000200000001 /* RacePlanTemplatesView.swift */; };
-        8A1A00A62DFF000200000001 /* RacePlanTemplateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00A72DFF000200000001 /* RacePlanTemplateTests.swift */; };
+		131ADCBCBC3005F98C7051A9 /* RaceDaySessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6E9AE42A6E712B88224DFB /* RaceDaySessionTests.swift */; };
+		2C5DBFAD17C0D84CE1DCD41B /* RaceDayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A4B0756A5970DF6EDDD196F /* RaceDayWidget.swift */; };
+		4AF6D52E5E2DA3967953716C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5FAAEA2EC8D51921F3A7C673 /* Foundation.framework */; };
+		629A81154449871B3F49BB29 /* RaceDayActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE894D9A87AA8D2C6827791C /* RaceDayActivityAttributes.swift */; };
+		6F9C9AD4CF849A471843EA0E /* RaceDayActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE894D9A87AA8D2C6827791C /* RaceDayActivityAttributes.swift */; };
+		890F12D9F90EEC6704419F23 /* RaceDayWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = DE7376E8F9320564968BAF93 /* RaceDayWidget.appex */; };
+		89D0ED737DCA03A1FA5CE258 /* RaceDayNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD99C9048111CEB4EA2D1A78 /* RaceDayNotifications.swift */; };
 		8A1A000B2DFF000200000001 /* RaceFuelMemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00052DFF000200000001 /* RaceFuelMemoApp.swift */; };
 		8A1A000C2DFF000200000001 /* RaceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00062DFF000200000001 /* RaceListView.swift */; };
 		8A1A000D2DFF000200000001 /* RaceCreatePlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00072DFF000200000001 /* RaceCreatePlaceholderView.swift */; };
@@ -54,30 +41,75 @@
 		8A1A00922DFF000200000001 /* ChecklistReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00932DFF000200000001 /* ChecklistReminderScheduler.swift */; };
 		8A1A00942DFF000200000001 /* RaceChecklistEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00952DFF000200000001 /* RaceChecklistEditorView.swift */; };
 		8A1A00962DFF000200000001 /* RaceChecklistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00972DFF000200000001 /* RaceChecklistTests.swift */; };
+		8A1A00A02DFF000200000001 /* RacePlanTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00A12DFF000200000001 /* RacePlanTemplate.swift */; };
+		8A1A00A22DFF000200000001 /* RacePlanTemplateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00A32DFF000200000001 /* RacePlanTemplateStore.swift */; };
+		8A1A00A42DFF000200000001 /* RacePlanTemplatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00A52DFF000200000001 /* RacePlanTemplatesView.swift */; };
+		8A1A00A62DFF000200000001 /* RacePlanTemplateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00A72DFF000200000001 /* RacePlanTemplateTests.swift */; };
+		8A1A00B02DFF000200000001 /* RaceCardDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00B12DFF000200000001 /* RaceCardDocument.swift */; };
+		8A1A00B22DFF000200000001 /* RaceCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00B32DFF000200000001 /* RaceCardRenderer.swift */; };
+		8A1A00B42DFF000200000001 /* RaceCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00B52DFF000200000001 /* RaceCardView.swift */; };
+		8A1A00B62DFF000200000001 /* RaceCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00B72DFF000200000001 /* RaceCardTests.swift */; };
+		8A1A00C02DFF000200000001 /* RacePreparation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00C12DFF000200000001 /* RacePreparation.swift */; };
+		8A1A00C22DFF000200000001 /* RaceCreationDraftStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00C32DFF000200000001 /* RaceCreationDraftStore.swift */; };
+		8A1A00C42DFF000200000001 /* RacePreparationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00C52DFF000200000001 /* RacePreparationView.swift */; };
+		8A1A00C62DFF000200000001 /* RacePreparationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00C72DFF000200000001 /* RacePreparationTests.swift */; };
+		8A1A00C82DFF000200000001 /* RacePreparationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00C92DFF000200000001 /* RacePreparationUITests.swift */; };
+		8A1A00E02DFF000200000001 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00E12DFF000200000001 /* ProStore.swift */; };
+		8A1A00E22DFF000200000001 /* ProStoreKitClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00E32DFF000200000001 /* ProStoreKitClient.swift */; };
+		8A1A00E42DFF000200000001 /* ProStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00E52DFF000200000001 /* ProStoreTests.swift */; };
+		8A1A00E62DFF000200000001 /* ProStoreKitIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00E72DFF000200000001 /* ProStoreKitIntegrationTests.swift */; };
+		8A1A00E82DFF000200000001 /* RunningRaceMate.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 8A1A00E92DFF000200000001 /* RunningRaceMate.storekit */; };
+		8A1A00F02DFF000200000001 /* ProFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00F12DFF000200000001 /* ProFeature.swift */; };
+		8A1A00F22DFF000200000001 /* ProPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1A00F32DFF000200000001 /* ProPaywallView.swift */; };
+		90689F484765D478C2D50895 /* RaceDaySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53C92A67952CAA5592C64FE0 /* RaceDaySession.swift */; };
+		B53C6585A47C521559118129 /* RaceDayLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2109243152FEEFDBBAF036F4 /* RaceDayLiveActivity.swift */; };
+		C0AC611C071AC8473C1CE337 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8A1A002D2DFF000200000001 /* Localizable.strings */; };
+		FB5CCAC67E126672F717B963 /* RaceDayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF64BFAD0DA799CCBB471161 /* RaceDayView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		1C3DC23E2D28771B0E293896 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8A1A00002DFF000200000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C2C7BC387922D0EFE652A887;
+			remoteInfo = RaceDayWidget;
+		};
+		8A1A00492DFF000200000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8A1A00002DFF000200000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8A1A00042DFF000200000001;
+			remoteInfo = RaceFuelMemo;
+		};
+		8A1A00CF2DFF000200000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8A1A00002DFF000200000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8A1A00042DFF000200000001;
+			remoteInfo = RaceFuelMemo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8BE5F565DD3229566F6EF516 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				890F12D9F90EEC6704419F23 /* RaceDayWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
-        8A1A00F12DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProFeature.swift; sourceTree = "<group>"; };
-        8A1A00F32DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPaywallView.swift; sourceTree = "<group>"; };
-        8A1A00E12DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
-        8A1A00E32DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStoreKitClient.swift; sourceTree = "<group>"; };
-        8A1A00E52DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStoreTests.swift; sourceTree = "<group>"; };
-        8A1A00E72DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStoreKitIntegrationTests.swift; sourceTree = "<group>"; };
-        8A1A00E92DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = text; path = RunningRaceMate.storekit; sourceTree = "<group>"; };
-        8A1A00C12DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePreparation.swift; sourceTree = "<group>"; };
-        8A1A00C32DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCreationDraftStore.swift; sourceTree = "<group>"; };
-        8A1A00C52DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePreparationView.swift; sourceTree = "<group>"; };
-        8A1A00C72DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePreparationTests.swift; sourceTree = "<group>"; };
-        8A1A00C92DFF000200000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePreparationUITests.swift; sourceTree = "<group>"; };
-        8A1A00CA2DFF000200000001 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RaceFuelMemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-        8A1A00B12DFF000200000001 /* RaceCardDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCardDocument.swift; sourceTree = "<group>"; };
-        8A1A00B32DFF000200000001 /* RaceCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCardRenderer.swift; sourceTree = "<group>"; };
-        8A1A00B52DFF000200000001 /* RaceCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCardView.swift; sourceTree = "<group>"; };
-        8A1A00B72DFF000200000001 /* RaceCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCardTests.swift; sourceTree = "<group>"; };
-        8A1A00A12DFF000200000001 /* RacePlanTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanTemplate.swift; sourceTree = "<group>"; };
-        8A1A00A32DFF000200000001 /* RacePlanTemplateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanTemplateStore.swift; sourceTree = "<group>"; };
-        8A1A00A52DFF000200000001 /* RacePlanTemplatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanTemplatesView.swift; sourceTree = "<group>"; };
-        8A1A00A72DFF000200000001 /* RacePlanTemplateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanTemplateTests.swift; sourceTree = "<group>"; };
+		1A4B0756A5970DF6EDDD196F /* RaceDayWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RaceDayWidget.swift; sourceTree = "<group>"; };
+		2109243152FEEFDBBAF036F4 /* RaceDayLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RaceDayLiveActivity.swift; sourceTree = "<group>"; };
+		53C92A67952CAA5592C64FE0 /* RaceDaySession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RaceDaySession.swift; sourceTree = "<group>"; };
+		5FAAEA2EC8D51921F3A7C673 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		8A1A00012DFF000200000001 /* RaceFuelMemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RaceFuelMemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8A1A00052DFF000200000001 /* RaceFuelMemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceFuelMemoApp.swift; sourceTree = "<group>"; };
 		8A1A00062DFF000200000001 /* RaceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceListView.swift; sourceTree = "<group>"; };
@@ -91,7 +123,6 @@
 		8A1A00242DFF000200000001 /* RacePlanStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanStorage.swift; sourceTree = "<group>"; };
 		8A1A00252DFF000200000001 /* RacePlanStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanStore.swift; sourceTree = "<group>"; };
 		8A1A002A2DFF000200000001 /* RacePlanCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanCalculator.swift; sourceTree = "<group>"; };
-		8A1A0E872DFF000200000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8A1A002E2DFF000200000001 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8A1A00312DFF000200000001 /* RaceReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceReminderScheduler.swift; sourceTree = "<group>"; };
 		8A1A00432DFF000200000001 /* RaceFuelMemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RaceFuelMemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -108,19 +139,105 @@
 		8A1A00932DFF000200000001 /* ChecklistReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistReminderScheduler.swift; sourceTree = "<group>"; };
 		8A1A00952DFF000200000001 /* RaceChecklistEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceChecklistEditorView.swift; sourceTree = "<group>"; };
 		8A1A00972DFF000200000001 /* RaceChecklistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceChecklistTests.swift; sourceTree = "<group>"; };
+		8A1A00A12DFF000200000001 /* RacePlanTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanTemplate.swift; sourceTree = "<group>"; };
+		8A1A00A32DFF000200000001 /* RacePlanTemplateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanTemplateStore.swift; sourceTree = "<group>"; };
+		8A1A00A52DFF000200000001 /* RacePlanTemplatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanTemplatesView.swift; sourceTree = "<group>"; };
+		8A1A00A72DFF000200000001 /* RacePlanTemplateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePlanTemplateTests.swift; sourceTree = "<group>"; };
+		8A1A00B12DFF000200000001 /* RaceCardDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCardDocument.swift; sourceTree = "<group>"; };
+		8A1A00B32DFF000200000001 /* RaceCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCardRenderer.swift; sourceTree = "<group>"; };
+		8A1A00B52DFF000200000001 /* RaceCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCardView.swift; sourceTree = "<group>"; };
+		8A1A00B72DFF000200000001 /* RaceCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCardTests.swift; sourceTree = "<group>"; };
+		8A1A00C12DFF000200000001 /* RacePreparation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePreparation.swift; sourceTree = "<group>"; };
+		8A1A00C32DFF000200000001 /* RaceCreationDraftStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceCreationDraftStore.swift; sourceTree = "<group>"; };
+		8A1A00C52DFF000200000001 /* RacePreparationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePreparationView.swift; sourceTree = "<group>"; };
+		8A1A00C72DFF000200000001 /* RacePreparationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePreparationTests.swift; sourceTree = "<group>"; };
+		8A1A00C92DFF000200000001 /* RacePreparationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacePreparationUITests.swift; sourceTree = "<group>"; };
+		8A1A00CA2DFF000200000001 /* RaceFuelMemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RaceFuelMemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A1A00E12DFF000200000001 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
+		8A1A00E32DFF000200000001 /* ProStoreKitClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStoreKitClient.swift; sourceTree = "<group>"; };
+		8A1A00E52DFF000200000001 /* ProStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStoreTests.swift; sourceTree = "<group>"; };
+		8A1A00E72DFF000200000001 /* ProStoreKitIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStoreKitIntegrationTests.swift; sourceTree = "<group>"; };
+		8A1A00E92DFF000200000001 /* RunningRaceMate.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = RunningRaceMate.storekit; sourceTree = "<group>"; };
+		8A1A00F12DFF000200000001 /* ProFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProFeature.swift; sourceTree = "<group>"; };
+		8A1A00F32DFF000200000001 /* ProPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPaywallView.swift; sourceTree = "<group>"; };
+		8A1A0E872DFF000200000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B56CF70C2172AA5ACD33E85F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CD99C9048111CEB4EA2D1A78 /* RaceDayNotifications.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RaceDayNotifications.swift; sourceTree = "<group>"; };
+		CE894D9A87AA8D2C6827791C /* RaceDayActivityAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RaceDayActivityAttributes.swift; sourceTree = "<group>"; };
+		DE7376E8F9320564968BAF93 /* RaceDayWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RaceDayWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EF64BFAD0DA799CCBB471161 /* RaceDayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RaceDayView.swift; sourceTree = "<group>"; };
+		FE6E9AE42A6E712B88224DFB /* RaceDaySessionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RaceDaySessionTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		083A9E028812456222064164 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4AF6D52E5E2DA3967953716C /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A1A00152DFF000200000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A1A00512DFF000200000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A1A00CE2DFF000200000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
-        8A1A00EA2DFF000200000001 = {isa = PBXGroup; children = (8A1A00E12DFF000200000001, 8A1A00E32DFF000200000001, 8A1A00F12DFF000200000001); path = Purchases; sourceTree = "<group>"; };
-        8A1A00EB2DFF000200000001 = {isa = PBXGroup; children = (8A1A00E92DFF000200000001); path = StoreKit; sourceTree = "<group>"; };
+		15A174B66568CC85CDFAC02F /* RaceDayWidget */ = {
+			isa = PBXGroup;
+			children = (
+				1A4B0756A5970DF6EDDD196F /* RaceDayWidget.swift */,
+				B56CF70C2172AA5ACD33E85F /* Info.plist */,
+			);
+			name = RaceDayWidget;
+			path = RaceDayWidget;
+			sourceTree = "<group>";
+		};
+		4490EFB35F9D069BB8178B14 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4E4BF772B00A77CF84AB80BB /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		4E4BF772B00A77CF84AB80BB /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				5FAAEA2EC8D51921F3A7C673 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		8A1A00022DFF000200000001 = {
 			isa = PBXGroup;
 			children = (
 				8A1A00112DFF000200000001 /* RaceFuelMemo */,
-                8A1A00EB2DFF000200000001 /* StoreKit */,
+				8A1A00EB2DFF000200000001 /* StoreKit */,
 				8A1A00472DFF000200000001 /* RaceFuelMemoTests */,
-                8A1A00CB2DFF000200000001 /* RaceFuelMemoUITests */,
+				8A1A00CB2DFF000200000001 /* RaceFuelMemoUITests */,
 				8A1A00032DFF000200000001 /* Products */,
+				4490EFB35F9D069BB8178B14 /* Frameworks */,
+				15A174B66568CC85CDFAC02F /* RaceDayWidget */,
 			);
 			sourceTree = "<group>";
 		};
@@ -129,7 +246,8 @@
 			children = (
 				8A1A00012DFF000200000001 /* RaceFuelMemo.app */,
 				8A1A00432DFF000200000001 /* RaceFuelMemoTests.xctest */,
-                8A1A00CA2DFF000200000001 /* RaceFuelMemoUITests.xctest */,
+				8A1A00CA2DFF000200000001 /* RaceFuelMemoUITests.xctest */,
+				DE7376E8F9320564968BAF93 /* RaceDayWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -138,7 +256,7 @@
 			isa = PBXGroup;
 			children = (
 				8A1A00122DFF000200000001 /* App */,
-                8A1A00EA2DFF000200000001 /* Purchases */,
+				8A1A00EA2DFF000200000001 /* Purchases */,
 				8A1A00232DFF000200000001 /* Models */,
 				8A1A00292DFF000200000001 /* Calculations */,
 				8A1A00282DFF000200000001 /* Persistence */,
@@ -160,9 +278,9 @@
 		8A1A00132DFF000200000001 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-                8A1A00F32DFF000200000001 /* ProPaywallView.swift */,
+				8A1A00F32DFF000200000001 /* ProPaywallView.swift */,
 				8A1A00062DFF000200000001 /* RaceListView.swift */,
-                8A1A00C52DFF000200000001 /* RacePreparationView.swift */,
+				8A1A00C52DFF000200000001 /* RacePreparationView.swift */,
 				8A1A00072DFF000200000001 /* RaceCreatePlaceholderView.swift */,
 				8A1A00082DFF000200000001 /* RaceDetailPlaceholderView.swift */,
 				8A1A00612DFF000200000001 /* RaceCheckpointEditorView.swift */,
@@ -173,6 +291,7 @@
 				8A1A00B32DFF000200000001 /* RaceCardRenderer.swift */,
 				8A1A00B52DFF000200000001 /* RaceCardView.swift */,
 				8A1A00092DFF000200000001 /* SettingsView.swift */,
+				EF64BFAD0DA799CCBB471161 /* RaceDayView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -181,11 +300,13 @@
 			isa = PBXGroup;
 			children = (
 				8A1A00202DFF000200000001 /* ChecklistItem.swift */,
-                8A1A00C12DFF000200000001 /* RacePreparation.swift */,
+				8A1A00C12DFF000200000001 /* RacePreparation.swift */,
 				8A1A00212DFF000200000001 /* DistanceOption.swift */,
 				8A1A00222DFF000200000001 /* RacePlan.swift */,
 				8A1A00A12DFF000200000001 /* RacePlanTemplate.swift */,
 				8A1A00B12DFF000200000001 /* RaceCardDocument.swift */,
+				53C92A67952CAA5592C64FE0 /* RaceDaySession.swift */,
+				CE894D9A87AA8D2C6827791C /* RaceDayActivityAttributes.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -194,12 +315,14 @@
 			isa = PBXGroup;
 			children = (
 				8A1A00242DFF000200000001 /* RacePlanStorage.swift */,
-                8A1A00C32DFF000200000001 /* RaceCreationDraftStore.swift */,
+				8A1A00C32DFF000200000001 /* RaceCreationDraftStore.swift */,
 				8A1A00252DFF000200000001 /* RacePlanStore.swift */,
 				8A1A00312DFF000200000001 /* RaceReminderScheduler.swift */,
 				8A1A00912DFF000200000001 /* ChecklistTemplateStore.swift */,
 				8A1A00932DFF000200000001 /* ChecklistReminderScheduler.swift */,
 				8A1A00A32DFF000200000001 /* RacePlanTemplateStore.swift */,
+				2109243152FEEFDBBAF036F4 /* RaceDayLiveActivity.swift */,
+				CD99C9048111CEB4EA2D1A78 /* RaceDayNotifications.swift */,
 			);
 			path = Persistence;
 			sourceTree = "<group>";
@@ -226,34 +349,49 @@
 			isa = PBXGroup;
 			children = (
 				8A1A00442DFF000200000001 /* RacePlanCalculatorTests.swift */,
-                8A1A00E52DFF000200000001 /* ProStoreTests.swift */,
-                8A1A00E72DFF000200000001 /* ProStoreKitIntegrationTests.swift */,
+				8A1A00E52DFF000200000001 /* ProStoreTests.swift */,
+				8A1A00E72DFF000200000001 /* ProStoreKitIntegrationTests.swift */,
 				8A1A00452DFF000200000001 /* RacePlanStorageTests.swift */,
 				8A1A00462DFF000200000001 /* RacePlanStoreTests.swift */,
 				8A1A00852DFF000200000001 /* RaceFuelingPlanTests.swift */,
 				8A1A00972DFF000200000001 /* RaceChecklistTests.swift */,
 				8A1A00A72DFF000200000001 /* RacePlanTemplateTests.swift */,
 				8A1A00B72DFF000200000001 /* RaceCardTests.swift */,
-                8A1A00C72DFF000200000001 /* RacePreparationTests.swift */,
+				8A1A00C72DFF000200000001 /* RacePreparationTests.swift */,
+				FE6E9AE42A6E712B88224DFB /* RaceDaySessionTests.swift */,
 			);
 			path = RaceFuelMemoTests;
 			sourceTree = "<group>";
 		};
+		8A1A00CB2DFF000200000001 /* RaceFuelMemoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				8A1A00C92DFF000200000001 /* RacePreparationUITests.swift */,
+			);
+			path = RaceFuelMemoUITests;
+			sourceTree = "<group>";
+		};
+		8A1A00EA2DFF000200000001 /* Purchases */ = {
+			isa = PBXGroup;
+			children = (
+				8A1A00E12DFF000200000001 /* ProStore.swift */,
+				8A1A00E32DFF000200000001 /* ProStoreKitClient.swift */,
+				8A1A00F12DFF000200000001 /* ProFeature.swift */,
+			);
+			path = Purchases;
+			sourceTree = "<group>";
+		};
+		8A1A00EB2DFF000200000001 /* StoreKit */ = {
+			isa = PBXGroup;
+			children = (
+				8A1A00E92DFF000200000001 /* RunningRaceMate.storekit */,
+			);
+			path = StoreKit;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
-        8A1A00CB2DFF000200000001 = {isa = PBXGroup; children = (8A1A00C92DFF000200000001); path = RaceFuelMemoUITests; sourceTree = "<group>"; };
 
 /* Begin PBXNativeTarget section */
-        8A1A00CC2DFF000200000001 = {
-            isa = PBXNativeTarget;
-            buildConfigurationList = 8A1A00D42DFF000200000001;
-            buildPhases = (8A1A00CD2DFF000200000001, 8A1A00CE2DFF000200000001);
-            buildRules = ();
-            dependencies = (8A1A00D02DFF000200000001);
-            name = RaceFuelMemoUITests;
-            productName = RaceFuelMemoUITests;
-            productReference = 8A1A00CA2DFF000200000001;
-            productType = "com.apple.product-type.bundle.ui-testing";
-        };
 		8A1A00042DFF000200000001 /* RaceFuelMemo */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8A1A00182DFF000200000001 /* Build configuration list for PBXNativeTarget "RaceFuelMemo" */;
@@ -261,10 +399,12 @@
 				8A1A00142DFF000200000001 /* Sources */,
 				8A1A00152DFF000200000001 /* Frameworks */,
 				8A1A00162DFF000200000001 /* Resources */,
+				8BE5F565DD3229566F6EF516 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5182AD39B61226B2B34C0207 /* PBXTargetDependency */,
 			);
 			name = RaceFuelMemo;
 			productName = RaceFuelMemo;
@@ -277,7 +417,7 @@
 			buildPhases = (
 				8A1A00522DFF000200000001 /* Sources */,
 				8A1A00512DFF000200000001 /* Frameworks */,
-                8A1A00EC2DFF000200000001 /* Resources */,
+				8A1A00EC2DFF000200000001 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -288,6 +428,40 @@
 			productName = RaceFuelMemoTests;
 			productReference = 8A1A00432DFF000200000001 /* RaceFuelMemoTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8A1A00CC2DFF000200000001 /* RaceFuelMemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A1A00D42DFF000200000001 /* Build configuration list for PBXNativeTarget "RaceFuelMemoUITests" */;
+			buildPhases = (
+				8A1A00CD2DFF000200000001 /* Sources */,
+				8A1A00CE2DFF000200000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8A1A00D02DFF000200000001 /* PBXTargetDependency */,
+			);
+			name = RaceFuelMemoUITests;
+			productName = RaceFuelMemoUITests;
+			productReference = 8A1A00CA2DFF000200000001 /* RaceFuelMemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		C2C7BC387922D0EFE652A887 /* RaceDayWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B8F02E65D7E1FB0C6D9187EE /* Build configuration list for PBXNativeTarget "RaceDayWidget" */;
+			buildPhases = (
+				F89506174367A3392797684E /* Sources */,
+				083A9E028812456222064164 /* Frameworks */,
+				D204EB49B0985C1EA4C94578 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RaceDayWidget;
+			productName = RaceDayWidget;
+			productReference = DE7376E8F9320564968BAF93 /* RaceDayWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -320,42 +494,13 @@
 			targets = (
 				8A1A00042DFF000200000001 /* RaceFuelMemo */,
 				8A1A00482DFF000200000001 /* RaceFuelMemoTests */,
-                8A1A00CC2DFF000200000001 /* RaceFuelMemoUITests */,
+				8A1A00CC2DFF000200000001 /* RaceFuelMemoUITests */,
+				C2C7BC387922D0EFE652A887 /* RaceDayWidget */,
 			);
 		};
 /* End PBXProject section */
 
-/* Begin PBXContainerItemProxy section */
-        8A1A00CF2DFF000200000001 = {isa = PBXContainerItemProxy; containerPortal = 8A1A00002DFF000200000001; proxyType = 1; remoteGlobalIDString = 8A1A00042DFF000200000001; remoteInfo = RaceFuelMemo; };
-		8A1A00492DFF000200000001 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 8A1A00002DFF000200000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8A1A00042DFF000200000001;
-			remoteInfo = RaceFuelMemo;
-		};
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXFrameworksBuildPhase section */
-        8A1A00CE2DFF000200000001 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		8A1A00152DFF000200000001 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8A1A00512DFF000200000001 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
 /* Begin PBXResourcesBuildPhase section */
-        8A1A00EC2DFF000200000001 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (8A1A00E82DFF000200000001); runOnlyForDeploymentPostprocessing = 0; };
 		8A1A00162DFF000200000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -365,43 +510,37 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8A1A00EC2DFF000200000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A1A00E82DFF000200000001 /* RunningRaceMate.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D204EB49B0985C1EA4C94578 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0AC611C071AC8473C1CE337 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-        8A1A00D02DFF000200000001 = {isa = PBXTargetDependency; target = 8A1A00042DFF000200000001; targetProxy = 8A1A00CF2DFF000200000001; };
-		8A1A00502DFF000200000001 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 8A1A00042DFF000200000001 /* RaceFuelMemo */;
-			targetProxy = 8A1A00492DFF000200000001 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
-/* Begin PBXVariantGroup section */
-		8A1A002D2DFF000200000001 /* Localizable.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				8A1A002E2DFF000200000001 /* ja */,
-				8A1A0E872DFF000200000001 /* en */,
-			);
-			name = Localizable.strings;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin PBXSourcesBuildPhase section */
-        8A1A00CD2DFF000200000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (8A1A00C82DFF000200000001); runOnlyForDeploymentPostprocessing = 0; };
 		8A1A00142DFF000200000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				8A1A000B2DFF000200000001 /* RaceFuelMemoApp.swift in Sources */,
-                8A1A00E02DFF000200000001 /* ProStore.swift in Sources */,
-                8A1A00E22DFF000200000001 /* ProStoreKitClient.swift in Sources */,
-                8A1A00F02DFF000200000001 /* ProFeature.swift in Sources */,
-                8A1A00F22DFF000200000001 /* ProPaywallView.swift in Sources */,
-                8A1A00C02DFF000200000001 /* RacePreparation.swift in Sources */,
-                8A1A00C22DFF000200000001 /* RaceCreationDraftStore.swift in Sources */,
-                8A1A00C42DFF000200000001 /* RacePreparationView.swift in Sources */,
+				8A1A00E02DFF000200000001 /* ProStore.swift in Sources */,
+				8A1A00E22DFF000200000001 /* ProStoreKitClient.swift in Sources */,
+				8A1A00F02DFF000200000001 /* ProFeature.swift in Sources */,
+				8A1A00F22DFF000200000001 /* ProPaywallView.swift in Sources */,
+				8A1A00C02DFF000200000001 /* RacePreparation.swift in Sources */,
+				8A1A00C22DFF000200000001 /* RaceCreationDraftStore.swift in Sources */,
+				8A1A00C42DFF000200000001 /* RacePreparationView.swift in Sources */,
 				8A1A001D2DFF000200000001 /* ChecklistItem.swift in Sources */,
 				8A1A001E2DFF000200000001 /* DistanceOption.swift in Sources */,
 				8A1A001F2DFF000200000001 /* RacePlan.swift in Sources */,
@@ -427,6 +566,11 @@
 				8A1A00B22DFF000200000001 /* RaceCardRenderer.swift in Sources */,
 				8A1A00B42DFF000200000001 /* RaceCardView.swift in Sources */,
 				8A1A000F2DFF000200000001 /* SettingsView.swift in Sources */,
+				90689F484765D478C2D50895 /* RaceDaySession.swift in Sources */,
+				FB5CCAC67E126672F717B963 /* RaceDayView.swift in Sources */,
+				6F9C9AD4CF849A471843EA0E /* RaceDayActivityAttributes.swift in Sources */,
+				B53C6585A47C521559118129 /* RaceDayLiveActivity.swift in Sources */,
+				89D0ED737DCA03A1FA5CE258 /* RaceDayNotifications.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -435,41 +579,107 @@
 			buildActionMask = 2147483647;
 			files = (
 				8A1A00402DFF000200000001 /* RacePlanCalculatorTests.swift in Sources */,
-                8A1A00E42DFF000200000001 /* ProStoreTests.swift in Sources */,
-                8A1A00E62DFF000200000001 /* ProStoreKitIntegrationTests.swift in Sources */,
+				8A1A00E42DFF000200000001 /* ProStoreTests.swift in Sources */,
+				8A1A00E62DFF000200000001 /* ProStoreKitIntegrationTests.swift in Sources */,
 				8A1A00412DFF000200000001 /* RacePlanStorageTests.swift in Sources */,
 				8A1A00422DFF000200000001 /* RacePlanStoreTests.swift in Sources */,
 				8A1A00842DFF000200000001 /* RaceFuelingPlanTests.swift in Sources */,
 				8A1A00962DFF000200000001 /* RaceChecklistTests.swift in Sources */,
 				8A1A00A62DFF000200000001 /* RacePlanTemplateTests.swift in Sources */,
 				8A1A00B62DFF000200000001 /* RaceCardTests.swift in Sources */,
-                8A1A00C62DFF000200000001 /* RacePreparationTests.swift in Sources */,
+				8A1A00C62DFF000200000001 /* RacePreparationTests.swift in Sources */,
+				131ADCBCBC3005F98C7051A9 /* RaceDaySessionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A1A00CD2DFF000200000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A1A00C82DFF000200000001 /* RacePreparationUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F89506174367A3392797684E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2C5DBFAD17C0D84CE1DCD41B /* RaceDayWidget.swift in Sources */,
+				629A81154449871B3F49BB29 /* RaceDayActivityAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		5182AD39B61226B2B34C0207 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RaceDayWidget;
+			target = C2C7BC387922D0EFE652A887 /* RaceDayWidget */;
+			targetProxy = 1C3DC23E2D28771B0E293896 /* PBXContainerItemProxy */;
+		};
+		8A1A00502DFF000200000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8A1A00042DFF000200000001 /* RaceFuelMemo */;
+			targetProxy = 8A1A00492DFF000200000001 /* PBXContainerItemProxy */;
+		};
+		8A1A00D02DFF000200000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8A1A00042DFF000200000001 /* RaceFuelMemo */;
+			targetProxy = 8A1A00CF2DFF000200000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		8A1A002D2DFF000200000001 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8A1A002E2DFF000200000001 /* ja */,
+				8A1A0E872DFF000200000001 /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
-        8A1A00D22DFF000200000001 = {isa = XCBuildConfiguration; buildSettings = {
-            CODE_SIGN_STYLE = Automatic;
-            GENERATE_INFOPLIST_FILE = YES;
-            IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-            PRODUCT_BUNDLE_IDENTIFIER = com.mytysoldier.RaceFuelMemoUITests;
-            PRODUCT_NAME = "$(TARGET_NAME)";
-            SWIFT_VERSION = 5.0;
-            TARGETED_DEVICE_FAMILY = "1,2";
-            TEST_TARGET_NAME = RaceFuelMemo;
-        }; name = Debug; };
-        8A1A00D32DFF000200000001 = {isa = XCBuildConfiguration; buildSettings = {
-            CODE_SIGN_STYLE = Automatic;
-            GENERATE_INFOPLIST_FILE = YES;
-            IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-            PRODUCT_BUNDLE_IDENTIFIER = com.mytysoldier.RaceFuelMemoUITests;
-            PRODUCT_NAME = "$(TARGET_NAME)";
-            SWIFT_VERSION = 5.0;
-            TARGETED_DEVICE_FAMILY = "1,2";
-            TEST_TARGET_NAME = RaceFuelMemo;
-        }; name = Release; };
+		6E7CB8782CB0577185303380 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RaceDayWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mytysoldier.RaceFuelMemo.RaceDayWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		76B2BAA526FD223C5A863038 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RaceDayWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mytysoldier.RaceFuelMemo.RaceDayWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		8A1A00192DFF000200000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -503,6 +713,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -522,6 +733,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.2.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -564,6 +776,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -577,6 +790,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.2.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -591,20 +805,19 @@
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Running Race Mate";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mytysoldier.RaceFuelMemo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -619,20 +832,19 @@
 				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Running Race Mate";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mytysoldier.RaceFuelMemo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -671,10 +883,37 @@
 			};
 			name = Release;
 		};
+		8A1A00D22DFF000200000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mytysoldier.RaceFuelMemoUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RaceFuelMemo;
+			};
+			name = Debug;
+		};
+		8A1A00D32DFF000200000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mytysoldier.RaceFuelMemoUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = RaceFuelMemo;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-        8A1A00D42DFF000200000001 = {isa = XCConfigurationList; buildConfigurations = (8A1A00D22DFF000200000001, 8A1A00D32DFF000200000001); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		8A1A00172DFF000200000001 /* Build configuration list for PBXProject "RaceFuelMemo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -698,6 +937,24 @@
 			buildConfigurations = (
 				8A1A00532DFF000200000001 /* Debug */,
 				8A1A00542DFF000200000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8A1A00D42DFF000200000001 /* Build configuration list for PBXNativeTarget "RaceFuelMemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A1A00D22DFF000200000001 /* Debug */,
+				8A1A00D32DFF000200000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B8F02E65D7E1FB0C6D9187EE /* Build configuration list for PBXNativeTarget "RaceDayWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				76B2BAA526FD223C5A863038 /* Release */,
+				6E7CB8782CB0577185303380 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
