@@ -74,6 +74,32 @@ final class RacePreparationUITests: XCTestCase {
         add(attachment)
     }
 
+    func testRaceDayPauseAndRestore() {
+        app.launchArguments.append("--preparation-fixture")
+        app.launch()
+        tap(app.staticTexts["Warning race"])
+        tap(app.buttons["pro.raceDay"])
+        tap(app.buttons["レースを開始"])
+        tap(app.buttons["開始"])
+        XCTAssertTrue(app.staticTexts["進行中"].waitForExistence(timeout: 10))
+        tap(app.buttons["一時停止"])
+        tap(app.sheets.buttons["一時停止"])
+        XCTAssertTrue(app.staticTexts["一時停止中"].waitForExistence(timeout: 10))
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "--reset-ui-testing" || $0 == "--preparation-fixture" || $0 == "--pro-ui-testing" }
+        app.launch()
+        tap(app.staticTexts["Warning race"])
+        tap(app.buttons["pro.raceDay"])
+        XCTAssertTrue(app.staticTexts["一時停止中"].waitForExistence(timeout: 10))
+        tap(app.buttons["再開"])
+        XCTAssertTrue(app.staticTexts["進行中"].waitForExistence(timeout: 10))
+        tap(app.buttons["レースを終了"])
+        tap(app.sheets.buttons["終了"])
+        if app.buttons["閉じる"].waitForExistence(timeout: 2) { tap(app.buttons["閉じる"]) }
+        tap(app.buttons["pro.raceDay"])
+        XCTAssertTrue(app.buttons["paywall.close"].waitForExistence(timeout: 10))
+    }
+
     func testEnglishGuidedCreation() {
         app.launchArguments = ["--ui-testing", "--reset-ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "--pro-ui-testing"]
         app.launch()

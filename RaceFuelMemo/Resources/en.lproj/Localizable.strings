@@ -603,3 +603,41 @@
 "creation.fueling.simple_help" = "Suggested stops are calculated from the number of gels and race distance. Remove gels if you do not need them.";
 
 "creation.save_help.distance" = "Return to race details and enter a distance between 1 and 200 km";
+"Race Dayを開く" = "Open Race Day";
+"レース中に次の地点や補給を確認。" = "Check upcoming checkpoints and fueling during your race.";
+"Race Dayを読み込めません" = "Unable to load Race Day";
+"別のレースが進行中です" = "Another race is in progress";
+"Race Dayで使うプラン" = "Pace plan";
+"基本の目標タイム" = "Basic target time";
+"通過・補給は開始操作を基準に表示します。関門は設定した時計時刻です。実際の位置は追跡しません。" = "Checkpoint and fueling times are based on when you start. Cutoffs use their set clock times. Your actual location is not tracked.";
+"レースを開始" = "Start race";
+"レースを開始しますか？" = "Start this race?";
+"開始" = "Start";
+"進行中" = "In progress";
+"一時停止中" = "Paused";
+"時刻は計画に基づく目安です。実際の進行とは異なります。" = "Times are estimates based on your plan, not your actual progress.";
+"次の予定" = "Upcoming";
+"一時停止" = "Pause";
+"一時停止しますか？" = "Pause this race?";
+"再開" = "Resume";
+"レースを終了" = "End race";
+"レースを終了しますか？" = "End this race?";
+"終了" = "End";
+"予定なし" = "None planned";
+"Race Day画面を開いて予定を更新" = "Open Race Day to refresh your plan";
+"予定に基づく次のイベント" = "Upcoming planned events";
+"Race Dayを開いて更新" = "Open Race Day to refresh";
+
+"補給と関門の予定時刻に通知" = "Notify me at planned fueling and cutoff times";
+"関門の予定時刻" = "Planned cutoff time";
+"補給の予定時刻" = "Planned fueling time";
+"通知が許可されていません。アプリ内で予定を確認できます。" = "Notifications are not allowed. You can still check your plan in the app.";
+"通知の登録数が上限を超えるため、Race Day通知を登録できません。" = "Race Day notifications could not be scheduled because the notification limit would be exceeded.";
+
+"Live Activityを利用できません。アプリ内で予定を確認できます。" = "Live Activities are unavailable. You can check your plan in the app.";
+"Live Activityは終了しています。アプリ内で予定を確認できます。" = "The Live Activity has ended. You can check your plan in the app.";
+"Live Activityを開始できませんでした。アプリ内で予定を確認できます。" = "The Live Activity could not start. You can check your plan in the app.";
+"Live Activityは最大8時間です。古い表示はRace Dayを開いて更新してください。" = "A Live Activity lasts up to 8 hours. Open the app to refresh outdated information.";
+
+"Race Dayを終了してください" = "End Race Day first";
+"進行中のレースを削除する前に、Race Dayを終了してください。" = "End Race Day before deleting the active race.";

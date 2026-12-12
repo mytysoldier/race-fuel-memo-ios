@@ -4,12 +4,13 @@ import Foundation
 /// legacy calculations and checking existing checklist items remain free.
 enum ProFeature: String, CaseIterable, Identifiable, Codable {
     case checkpoints, paceStrategies, fuelingPlan, customChecklist
-    case planReuse, raceCard, preparationDashboard
+    case planReuse, raceCard, preparationDashboard, raceDay
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
+        case .raceDay: String(localized: "Race Day")
         case .checkpoints: String(localized: "通過地点・関門")
         case .paceStrategies: String(localized: "詳細ペース・A／B／C比較")
         case .fuelingPlan: String(localized: "補給・給水プラン")
@@ -22,6 +23,7 @@ enum ProFeature: String, CaseIterable, Identifiable, Codable {
 
     var summary: String {
         switch self {
+        case .raceDay: String(localized: "レース中に次の地点や補給を確認。")
         case .checkpoints: String(localized: "任意の地点・エイド・給水所と、通過時刻・関門の余裕を計画。")
         case .paceStrategies: String(localized: "区間ごとのペース戦略を設定し、A・B・Cプランを比較。")
         case .fuelingPlan: String(localized: "補給・給水のタイミングと量を設定し、プリセットを再利用。")

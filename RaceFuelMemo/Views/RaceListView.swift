@@ -5,6 +5,7 @@ struct RaceListView: View {
     @State private var isShowingSettings = false
     @State private var racePlanPendingDeletion: RacePlan?
     @State private var isShowingDeleteConfirmation = false
+    @State private var isShowingActiveRaceWarning = false
 
     var body: some View {
         NavigationStack {
@@ -104,9 +105,19 @@ struct RaceListView: View {
                 Text("「\(racePlan.name)」と関連する通知を削除します。この操作は取り消せません。")
             }
         }
+        .alert("Race Dayを終了してください", isPresented: $isShowingActiveRaceWarning) {
+            Button("閉じる", role: .cancel) {}
+        } message: {
+            Text("進行中のレースを削除する前に、Race Dayを終了してください。")
+        }
     }
 
     private func requestDeletion(of racePlan: RacePlan) {
+        let session = RaceDayStore().session
+        if session?.raceID == racePlan.id && session?.status != .finished {
+            isShowingActiveRaceWarning = true
+            return
+        }
         racePlanPendingDeletion = racePlan
         isShowingDeleteConfirmation = true
     }
