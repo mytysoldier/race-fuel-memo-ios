@@ -16,5 +16,7 @@
 
 ## Review Follow-up Workflow
 
+- After addressing review feedback and pushing fixes, immediately request a new review from each applicable reviewer. For Codex, post `@codex review` on the pull request after the push.
+- Before reporting the review follow-up complete, verify that the new review request was posted for the latest commit. Report the request status separately from the review result; a request alone does not mean the review passed.
 - After addressing review comments from Cursor, add a pull request comment containing `bugbot run`.
 - This comment starts Cursor Bugbot for the updated pull request.
