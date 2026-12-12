@@ -7,13 +7,17 @@ final class RaceDayStore {
     private let defaults: UserDefaults
     private let key = "raceDay.activeSession.v1"
     private let notifications = RaceDayNotifications.shared
+    private let activitySync: @MainActor (RaceDaySession, Bool) async -> String?
     private var syncTask: Task<Void, Never>?
     private(set) var notificationError: String?
     private(set) var activityMessage: String?
     private(set) var session: RaceDaySession?
     private(set) var storageError: Bool = false
 
-    init(defaults: UserDefaults? = nil) {
+    init(defaults: UserDefaults? = nil,
+         activitySync: @escaping @MainActor (RaceDaySession, Bool) async -> String? = { session, allowStart in
+             await RaceDayLiveActivity.sync(session, allowStart: allowStart)
+         }) {
         #if DEBUG
         let defaults = defaults ?? (ProcessInfo.processInfo.arguments.contains("--ui-testing")
             ? UserDefaults(suiteName: "com.mytysoldier.RaceFuelMemo.UITests")! : .standard)
@@ -21,6 +25,7 @@ final class RaceDayStore {
         let defaults = defaults ?? .standard
         #endif
         self.defaults = defaults
+        self.activitySync = activitySync
         if let data = defaults.data(forKey: key) {
             do { session = try JSONDecoder().decode(RaceDaySession.self, from: data) }
             catch { storageError = true }
@@ -36,7 +41,7 @@ final class RaceDayStore {
         syncTask = Task {
             await previousTask?.value
             guard isCurrent(updated) else { return }
-            activityMessage = await RaceDayLiveActivity.sync(updated, allowStart: isNew)
+            activityMessage = await activitySync(updated, isNew)
             guard isCurrent(updated) else { return }
             do {
                 try await notifications.update(updated, enabled: updated.notificationsEnabled)
@@ -54,15 +59,24 @@ final class RaceDayStore {
     }
 
     func refreshActivity() async {
-        if let session, session.status != .finished {
-            activityMessage = await RaceDayLiveActivity.sync(session)
+        guard let session, session.status != .finished else { return }
+        let previousTask = syncTask
+        let task = Task {
+            await previousTask?.value
+            guard isCurrent(session) else { return }
+            let message = await activitySync(session, false)
+            guard isCurrent(session) else { return }
+            activityMessage = message
         }
+        syncTask = task
+        await task.value
     }
 }
 
 struct RaceDayView: View {
     let plan: RacePlan
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(ProStore.self) private var proStore
     @State private var store = RaceDayStore()
     @State private var selectedPlan: UUID?
@@ -85,6 +99,11 @@ struct RaceDayView: View {
             .task {
                 if let session = store.session, session.raceID == plan.id, session.status != .finished {
                     await store.refreshActivity()
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active, store.session?.raceID == plan.id {
+                    Task { await store.refreshActivity() }
                 }
             }
             .navigationTitle("Race Day")
@@ -122,8 +141,7 @@ struct RaceDayView: View {
     }
 
     private var planError: String? {
-        var selected = plan
-        selected.selectedPacePlanID = selectedPlan
+        let selected = RaceDaySession.planForSession(plan, pacePlanID: selectedPlan)
         if let error = RaceCheckpointValidator.error(for: selected) { return error }
         return RaceFuelingPlanCalculator.validationError(for: selected)
     }

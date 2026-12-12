@@ -22,9 +22,17 @@ struct RaceDaySession: Codable, Equatable {
     var accumulatedSeconds: TimeInterval
     var resumedAt: Date?
 
+    static func planForSession(_ plan: RacePlan, pacePlanID: UUID?) -> RacePlan {
+        var selected = plan
+        selected.selectedPacePlanID = pacePlanID
+        // The base target is a valid Race Day choice even when saved plans exist.
+        // Work on a copy so the original A/B/C plans remain untouched.
+        if pacePlanID == nil { selected.pacePlans = [] }
+        return selected
+    }
+
     init(plan: RacePlan, pacePlanID: UUID?, now: Date) {
-        var chosenPlan = plan
-        chosenPlan.selectedPacePlanID = pacePlanID
+        var chosenPlan = Self.planForSession(plan, pacePlanID: pacePlanID)
         if chosenPlan.fuelingEvents.isEmpty {
             chosenPlan.fuelingEvents = RaceFuelingPlanCalculator.initialEvents(for: chosenPlan)
         }
