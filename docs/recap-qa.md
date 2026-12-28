@@ -28,7 +28,8 @@ Simulator の結果は署名済みアーカイブの証跡に使えない。現�
 - Files は使い捨て Simulator の合成レース限定。ピッカーのバー、端末内プロバイダ、同じバー内の「このiPhone内」と操作可能な保存ボタンを順に確認する。未確認なら書き込まず失敗。外部送信なし。
 - 保存後に編集をキャンセルし、元の Water とプレビューからの 7824 の消失を確認する。アプリの一時ファイルを除外して実ファイル1件を再読込。1080×1350 の単一 PNG、OCR で Warning race・Water・7824 の存在と Private・memo の不在、単体で一般メモ有無の画像一致を確認する。
 - `RaceFuelMemo` の既定 `RaceFuelMemoAll` は従来の UI・単体ターゲットの全件。言語指定や選別は追加しない。変更前後で同一環境の既定テスト ID 集合を照合し、既存フィルター・日本語単体・英語 UI も確認する。
-- GitHub Actions は標準 macos-26、独立した5ジョブ、同時実行上限2。refund、ask の順で先に定義し、割当待ちの偏りを減らす。割当順や容量は保証されない。Ask to Buy は別の Simulator で実行する。
+- [2868279 の単体ログ](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52287678461/job/161703155642) では CLI の日本語指定だけで「4時間0分0秒」の期待に英語が返り、PDF 検証も失敗した。unit は非既定の `RRMJapaneseUnits` で language=ja、region=JP を明示する。既存の日本語・PDF の期待値は維持し、XCTest 60件と Swift Testing 70件を確認する。xcresult は合計130、成功130、失敗0、スキップ0が必須。ProStoreKitIntegrationTests の2件だけを従来どおり ask と refund に分ける。
+- GitHub Actions は標準 macos-26、独立した5ジョブ、同時実行上限2。前回未実行の files と変更した unit を先に定義する。割当順や容量は保証されない。Ask to Buy は別の Simulator で実行する。
 - refund は非既定の `RRMCloudRefund` と対象メソッドを明示し、購入、取引完了、同一アプリプロセス内での ProStore 再生成、権利再取得、復元、返金通知、権利消失を既存のローカル SKTestSession で検証する。アプリ終了・再起動は対象外。状態確認15秒、専用 plan 全体180秒、CI ステップ10分。ja-JP の診断ログと成功1件・失敗0・スキップ0を必須とする。
 
 ### Xcode Cloud の前提

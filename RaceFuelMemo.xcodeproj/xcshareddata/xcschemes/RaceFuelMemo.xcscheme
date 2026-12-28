@@ -33,6 +33,8 @@
          </TestPlanReference>
          <TestPlanReference reference = "container:RRMCloudRefund.xctestplan" default = "NO">
          </TestPlanReference>
+         <TestPlanReference reference = "container:RRMJapaneseUnits.xctestplan" default = "NO">
+         </TestPlanReference>
       </TestPlans>
    </TestAction>
    <LaunchAction

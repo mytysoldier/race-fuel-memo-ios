@@ -1,0 +1,32 @@
+{
+  "configurations": [
+    {
+      "id": "16D2E074-D9A0-4FE4-A339-4D943BA0CD3F",
+      "name": "Japanese units ja-JP",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "language": "ja",
+    "region": "JP",
+    "targetForVariableExpansion": {
+      "containerPath": "container:RaceFuelMemo.xcodeproj",
+      "identifier": "8A1A00042DFF000200000001",
+      "name": "RaceFuelMemo"
+    }
+  },
+  "testTargets": [
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:RaceFuelMemo.xcodeproj",
+        "identifier": "8A1A00482DFF000200000001",
+        "name": "RaceFuelMemoTests"
+      },
+      "skippedTests": [
+        "ProStoreKitIntegrationTests"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -67,7 +67,8 @@
 - `46c9a2f` の GitHub Actions は単体130件、日英UI5件、Files実保存とPNG再読込・OCR、Ask to Buy が成功。購入・ProStore再生成・復元・返金は3回ともランナー割当前にキャンセル。
 - 同SHAの Xcode Cloud Build 1 は47分で失敗（24 Test Failures、警告5件）。英語環境で日本語を期待する既存テストが失敗し、返金シナリオは実行開始後10分でタイムアウト。停止箇所は未確定。
 - `2ac8888` の[独立レビュー](https://github.com/mytysoldier/race-fuel-memo-ios/pull/115#issuecomment-8147778130)は指摘なし。[GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52279067527) は失敗。単体130件と日英UI5件が成功。Filesはローカル保存先の確認前に失敗。Ask to Buy と返金はランナー割当前キャンセルで未実行。
-- #112 で Files の段階別確認と StoreKit の先行実行を準備。既定は全件、返金専用は `RRMCloudRefund`。検証対象は同一プロセスの ProStore 再生成で、アプリプロセス再起動は未確認。ASC での plan 選択、変更後の Xcode 実行と CI は未確認。配布なし。
+- `2868279` の[GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52287678461) は失敗。返金（ja-JP、8.545秒、1件成功）、Ask to Buy、日英UI5件は成功。Filesはランナー割当前キャンセル。単体は XCTest 60件中3件失敗（44 assertions）、Swift Testing 70件中6件失敗（23 issues）。日本語指定でも英語出力を確認。PDFを含む全失敗の原因は未確定。
+- #112 は既定全件を維持し、単体専用の非既定 `RRMJapaneseUnits` を追加。対象130件と独立した StoreKit 2件を同じ SHA で検証する。ProStore 再生成は同一プロセス内。アプリ再起動は未確認。配布なし。
 
 ## 次にやること
 
