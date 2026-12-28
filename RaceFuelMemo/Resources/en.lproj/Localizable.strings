@@ -645,3 +645,7 @@
 "recap.title" = "Race recap";
 "recap.intake" = "Actual fueling";
 "recap.problem" = "Race issues";
+"recap.preview" = "Preview race recap";
+"recap.draft" = "The image includes unsaved edits. Tap Save on this screen to keep your entries.";
+"recap.empty" = "Enter a detail or distance for a fueling entry or race issue to create a card.";
+"recap.notice" = "The image includes the race name and your fueling and issue entries. Check the preview before sharing.";

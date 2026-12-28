@@ -1442,6 +1442,8 @@ private struct FuelingReviewView: View {
     @Environment(\.dismiss) private var dismiss
     let plan: RacePlan
     let save: ([FuelingReviewEntry]) -> Bool
+    @State private var showingRecap = false
+    @State private var recap: RaceRecapCard?
     @State private var entries: [FuelingReviewEntry]
     @State private var showingError = false
     @State private var invalidIDs: Set<UUID> = []
@@ -1488,6 +1490,17 @@ private struct FuelingReviewView: View {
                     }
                 }
                 Section {
+                    ProFeatureButton(feature: .raceCard, title: "recap.preview", systemImage: "photo") {
+                        var draft = plan
+                        draft.fuelingReview = entries
+                        recap = RaceRecapCard(plan: draft)
+                        showingRecap = true
+                    }
+                    .disabled(!invalidIDs.isEmpty)
+                    Text("recap.draft")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                Section {
                     ProFeatureButton(feature: .planReuse, title: "次のレース計画を複製", systemImage: "doc.on.doc") {
                         if save(entries) { duplicateDraft = plan.duplicated() } else { showingError = true }
                     }
@@ -1497,6 +1510,9 @@ private struct FuelingReviewView: View {
                 }
             }
             .navigationTitle("補給の振り返り")
+            .navigationDestination(isPresented: $showingRecap) {
+                RaceRecapView(card: recap).proProtected(.raceCard)
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("キャンセル") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

@@ -1,3 +1,4 @@
+import UIKit
 import Foundation
 import Testing
 import XCTest
@@ -84,6 +85,22 @@ private func cardRace() -> RacePlan {
 
 @MainActor
 final class RaceCardRenderingTests: XCTestCase {
+    func testRecapExportMatchesPreviewAndRemovesOnlyItsOwnPNG() throws {
+        var plan = cardRace()
+        plan.fuelingReview = [.init(kind: .intake, details: "水 Water")]
+        let card = try XCTUnwrap(RaceRecapCard(plan: plan))
+        let other = try RaceRecapExport(card: card)
+        var export: RaceRecapExport? = try RaceRecapExport(card: card)
+        let url = try XCTUnwrap(export?.url)
+        XCTAssertEqual(url.lastPathComponent, "RaceRecap.png")
+        XCTAssertEqual(try Data(contentsOf: url), try RaceCardRenderer.recapPNG(card))
+        XCTAssertEqual(export?.image.cgImage?.width, 1080)
+        XCTAssertEqual(export?.image.cgImage?.height, 1350)
+        export = nil
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.deletingLastPathComponent().path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: other.url.path))
+    }
+
     func testRecapUsesOnlyRecordedFieldsAndPreservesSavedRace() throws {
         var race = cardRace()
         race.selectedPacePlanID = race.pacePlans[1].id

@@ -74,6 +74,39 @@ final class RacePreparationUITests: XCTestCase {
         add(attachment)
     }
 
+    private func openRecap() {
+        app.launchArguments += ["--preparation-fixture", "--recap-fixture"]
+        app.launch()
+        tap(app.staticTexts["Warning race"])
+        tap(app.buttons["問題と実際の補給を記録"])
+        XCTAssertTrue(app.navigationBars["補給の振り返り"].waitForExistence(timeout: 10))
+        tap(app.buttons["pro.raceCard"])
+    }
+
+    func testRecapFreeReviewRemainsAvailable() {
+        app.launchArguments.removeAll { $0 == "--pro-ui-testing" }
+        openRecap()
+        tap(app.buttons["paywall.close"])
+        XCTAssertFalse(app.images["recap.image"].exists)
+        tap(app.buttons["問題を追加"])
+        XCTAssertTrue(app.textFields["例：足攣り、失速"].waitForExistence(timeout: 5))
+    }
+
+    func testRecapProPreviewAndFiles() {
+        openRecap()
+        let image = app.images["recap.image"]
+        XCTAssertTrue(image.waitForExistence(timeout: 10))
+        XCTAssertTrue(image.label.contains("Water"))
+        XCTAssertFalse(image.label.contains("Private memo"))
+        tap(app.buttons["recap.save"])
+        let cancel = app.buttons.matching(NSPredicate(format: "label IN %@", ["キャンセル", "Cancel"])).firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15))
+        cancel.tap()
+        tap(app.buttons["recap.share"])
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10)
+            || app.buttons["コピー"].exists || app.buttons["Copy"].exists)
+    }
+
     func testRaceDayPauseAndRestore() {
         app.launchArguments.append("--preparation-fixture")
         app.launch()

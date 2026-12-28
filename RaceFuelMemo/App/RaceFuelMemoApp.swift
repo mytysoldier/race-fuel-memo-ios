@@ -45,11 +45,15 @@ struct RaceFuelMemoApp: App {
             }
             if ProcessInfo.processInfo.arguments.contains("--preparation-fixture") {
                 let start = Date().addingTimeInterval(86400)
-                let fixture = RacePlan(name: "Warning race", raceDate: start, startTime: start,
+                var fixture = RacePlan(name: "Warning race", raceDate: start, startTime: start,
                     distanceKm: 20, targetHours: 2, targetMinutes: 0, gelCount: 0,
                     checklistItems: [ChecklistItem(title: "Required gear", isRequired: true)],
                     checkpoints: [RaceCheckpoint(order: 0, name: "Late cutoff", distanceKm: 10,
                         cutoffTime: start.addingTimeInterval(1800), kind: .cutoff)])
+                if ProcessInfo.processInfo.arguments.contains("--recap-fixture") {
+                    fixture.fuelingReview = [.init(kind: .intake, details: "Water", distanceKm: 8)]
+                    fixture.memo = "Private memo"
+                }
                 try? UserDefaultsRacePlanStorage(userDefaults: defaults).saveRacePlans([fixture])
             }
             if ProcessInfo.processInfo.arguments.contains("--checkpoint-cleanup-fixture") {
