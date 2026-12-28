@@ -18,8 +18,9 @@ jobs:
     runs-on: macos-26
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
-        suite: [unit, ui, files, storekit]
+        suite: [files, ui, unit, ask, refund]
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -45,10 +46,14 @@ jobs:
               sys.exit(f"No available iPhone simulator in {list(devices)}")
           print("Available iOS versions:", sorted(set(v for v, _ in phones)), file=sys.stderr)
           preferred = [p for p in phones if p[0][:2] == (26, 2)]
+          # Use the latest Files UI and the documented StoreKit runtime for unit tests.
+          if "${{ matrix.suite }}" in ("ui", "files"):
+              preferred = phones
           print(max(preferred or phones)[1])
           PYTHON
           )
           echo "Simulator $simulator"
+          xcrun simctl bootstatus "$simulator" -b
           echo "PHONE=$simulator" >> "$GITHUB_ENV"
       - name: Unit tests except local StoreKit (run separately below)
         if: matrix.suite == 'unit'
@@ -85,10 +90,16 @@ jobs:
           find "$root" -type f -name RaceRecap.png > "$RUNNER_TEMP/recap-path"
           test "$(wc -l < "$RUNNER_TEMP/recap-path")" -eq 1
           xcrun swift scripts/VerifyRecap.swift "$(cat "$RUNNER_TEMP/recap-path")"
-      - name: Required local StoreKit integration tests
-        if: matrix.suite == 'storekit'
+      # Separate runners prevent a previous Ask to Buy approval leaking into a new session.
+      - name: Required local StoreKit scenario
+        if: matrix.suite == 'ask' || matrix.suite == 'refund'
         timeout-minutes: 10
         run: |
+          case "${{ matrix.suite }}" in
+            ask) scenario=testAskToBuyRemainsLockedUntilApprovalUpdate ;;
+            refund) scenario=testLocalProductPurchaseRestartAndRefund ;;
+            *) exit 1 ;;
+          esac
           xcodebuild -project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo -configuration Debug \
             -destination "platform=iOS Simulator,id=$PHONE" -parallel-testing-enabled NO \
-            -only-testing:RaceFuelMemoTests/ProStoreKitIntegrationTests CODE_SIGN_IDENTITY=- test
+            "-only-testing:RaceFuelMemoTests/ProStoreKitIntegrationTests/$scenario" CODE_SIGN_IDENTITY=- test
