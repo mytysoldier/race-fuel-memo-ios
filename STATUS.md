@@ -64,9 +64,10 @@
 
 ### #112 統合QA（PR #115、12/28）
 
-- `46c9a2f` の GitHub Actions は単体130件、日英UI5件、Files実保存とPNG再読込・OCR、Ask to Buy が成功。購入・再起動・復元・返金は3回ともランナー割当前にキャンセル。
+- `46c9a2f` の GitHub Actions は単体130件、日英UI5件、Files実保存とPNG再読込・OCR、Ask to Buy が成功。購入・ProStore再生成・復元・返金は3回ともランナー割当前にキャンセル。
 - 同SHAの Xcode Cloud Build 1 は47分で失敗（24 Test Failures、警告5件）。英語環境で日本語を期待する既存テストが失敗し、返金シナリオは実行開始後10分でタイムアウト。停止箇所は未確定。
-- 専用の共有 scheme と plan `RRMCloudRefund` を準備。日本語・日本、Simulator 1台、Testのみで対象1件の実行を確認する。未実行・スキップは合格に含めない。通常のCIと独立レビューも別途必須。配布なし。
+- `2ac8888` の[独立レビュー](https://github.com/mytysoldier/race-fuel-memo-ios/pull/115#issuecomment-8147778130)は指摘なし。[GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52279067527) は失敗。単体130件と日英UI5件が成功。Filesはローカル保存先の確認前に失敗。Ask to Buy と返金はランナー割当前キャンセルで未実行。
+- #112 で Files の段階別確認と StoreKit の先行実行を準備。既定は全件、返金専用は `RRMCloudRefund`。検証対象は同一プロセスの ProStore 再生成で、アプリプロセス再起動は未確認。ASC での plan 選択、変更後の Xcode 実行と CI は未確認。配布なし。
 
 ## 次にやること
 

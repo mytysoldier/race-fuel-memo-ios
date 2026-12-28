@@ -146,18 +146,35 @@ final class RacePreparationUITests: XCTestCase {
         if export {
             // Only run on a disposable simulator. Never confirm an unknown provider.
             tap(app.buttons["recap.save"])
+            // The remote picker can appear before its provider hierarchy is populated.
+            // A picker alone never authorizes a write.
+            let barID = "FullDocumentManagerViewControllerNavigationBar"
+            let picker = app.navigationBars.matching(identifier: barID).firstMatch
+            guard picker.waitForExistence(timeout: 20) else {
+                return XCTFail("Files navigation bar unavailable after recap.save\n\(app.debugDescription)")
+            }
             let local = app.otherElements.matching(NSPredicate(
                 format: "identifier IN %@", [
                     "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: On My iPhone",
                     "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: このiPhone内"
                 ])).firstMatch
-            XCTAssertTrue(local.waitForExistence(timeout: 15), app.debugDescription)
-            let bar = local.navigationBars["FullDocumentManagerViewControllerNavigationBar"]
-            XCTAssertTrue(bar.staticTexts.matching(NSPredicate(
+            guard local.waitForExistence(timeout: 15) else {
+                return XCTFail("Files appeared without a verified LocalStorage root\n\(app.debugDescription)")
+            }
+            let bar = local.navigationBars[barID]
+            let localTitle = bar.staticTexts.matching(NSPredicate(
                 format: "label IN %@", ["On My iPhone", "このiPhone内"]
-            )).firstMatch.waitForExistence(timeout: 8), app.debugDescription)
+            )).firstMatch
+            guard localTitle.waitForExistence(timeout: 8) else {
+                return XCTFail("LocalStorage title missing\n\(app.debugDescription)")
+            }
             let save = bar.buttons.matching(NSPredicate(format: "label IN %@", ["Save", "保存"])).firstMatch
-            XCTAssertTrue(save.waitForExistence(timeout: 5), app.debugDescription)
+            guard save.waitForExistence(timeout: 5),
+                  save.wait(for: \.isEnabled, toEqual: true, timeout: 5),
+                  save.wait(for: \.isHittable, toEqual: true, timeout: 5),
+                  local.exists, localTitle.exists else {
+                return XCTFail("Local destination and actionable Save not confirmed\n\(app.debugDescription)")
+            }
             save.tap()
             XCTAssertTrue(bar.waitForNonExistence(timeout: 10))
         }
