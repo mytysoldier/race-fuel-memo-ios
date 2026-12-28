@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import XCTest
 import PDFKit
+import ImageIO
 @testable import RaceFuelMemo
 
 private func cardRace() -> RacePlan {
@@ -83,6 +84,84 @@ private func cardRace() -> RacePlan {
 
 @MainActor
 final class RaceCardRenderingTests: XCTestCase {
+    func testRecapUsesOnlyRecordedFieldsAndPreservesSavedRace() throws {
+        var race = cardRace()
+        race.selectedPacePlanID = race.pacePlans[1].id
+        race.fuelingReview = [
+            .init(kind: .problem, details: "足攣り", distanceKm: 18),
+            .init(kind: .intake, details: "Water"),
+            .init(kind: .intake, details: " Gel\n A ", distanceKm: 12),
+            .init(kind: .intake, distanceKm: 0)
+        ]
+        let saved = try JSONEncoder().encode(race)
+        let plan = try JSONDecoder().decode(RacePlan.self, from: saved)
+        let original = plan
+        for language in ["ja", "en"] {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"))
+            let bundle = try XCTUnwrap(Bundle(path: path))
+            let card = try XCTUnwrap(RaceRecapCard(plan: plan, bundle: bundle))
+            let ja = language == "ja"
+            XCTAssertEqual(card.title, ja ? "レースの振り返り" : "Race recap")
+            XCTAssertEqual(card.raceName, race.name)
+            XCTAssertTrue(card.raceInfo.hasSuffix("20km"))
+            XCTAssertEqual(card.goal, ja ? "目標タイム  02:30:00" : "Goal Time  02:30:00")
+            XCTAssertEqual(card.sections, [
+                RaceCardSection(title: ja ? "実際の補給  (3)" : "Actual fueling  (3)",
+                                lines: ["0km", "12km  ·  Gel A", "Water"]),
+                RaceCardSection(title: ja ? "レース中の問題  (1)" : "Race issues  (1)",
+                                lines: ["18km  ·  足攣り"])
+            ])
+            try assertSingleRecapPNG(card)
+        }
+        let regular = try RaceCardDocument(plan: plan, pacePlanID: plan.selectedPacePlanID, audience: .runner)
+        XCTAssertTrue(regular.sections.flatMap(\.lines).joined().contains(plan.memo))
+        XCTAssertEqual(plan, original)
+        XCTAssertEqual(try JSONDecoder().decode(RacePlan.self, from: saved), plan)
+    }
+
+    func testRecapRequiresEvidenceAndLeavesMissingFieldsOut() throws {
+        var race = cardRace()
+        XCTAssertNil(RaceRecapCard(plan: race))
+        race.fuelingReview = [.init(kind: .intake, details: "  \n ")]
+        XCTAssertNil(RaceRecapCard(plan: race))
+        race.pacePlans = []
+        race.targetHours = 0
+        race.targetMinutes = 0
+        race.fuelingReview.append(.init(kind: .problem, details: "失速"))
+        let card = try XCTUnwrap(RaceRecapCard(plan: race))
+        XCTAssertNil(card.goal)
+        XCTAssertEqual(card.sections.map(\.lines), [["失速"]])
+        try assertSingleRecapPNG(card)
+    }
+
+    func testRecapSummarizesBothKindsWithLongBilingualText() throws {
+        var race = cardRace()
+        race.name = String(repeating: "長い大会名 🏃🏽‍♀️ Marathon\n", count: 500)
+        for kind in FuelingReviewEntry.Kind.allCases {
+            for km in (1...12).reversed() {
+                race.fuelingReview.append(.init(kind: kind, details: race.name, distanceKm: Double(km)))
+            }
+        }
+        let card = try XCTUnwrap(RaceRecapCard(plan: race))
+        XCTAssertFalse(card.raceName.contains("\n"))
+        XCTAssertEqual(card.sections.count, 2)
+        for section in card.sections {
+            XCTAssertTrue(section.title.hasSuffix("(4/12)"))
+            XCTAssertEqual(section.lines, (1...4).map { "\($0)km  ·  \(card.raceName)" })
+        }
+        try assertSingleRecapPNG(card)
+    }
+
+    private func assertSingleRecapPNG(_ card: RaceRecapCard) throws {
+        let data = try RaceCardRenderer.recapPNG(card)
+        XCTAssertTrue(data.starts(with: [137, 80, 78, 71, 13, 10, 26, 10]))
+        let source = try XCTUnwrap(CGImageSourceCreateWithData(data as CFData, nil))
+        XCTAssertEqual(CGImageSourceGetCount(source), 1)
+        let image = try XCTUnwrap(CGImageSourceCreateImageAtIndex(source, 0, nil))
+        XCTAssertEqual(image.width, 1080)
+        XCTAssertEqual(image.height, 1350)
+    }
+
     func testEnglishLocalizationIncludesCardAndNotificationFormats() throws {
         let path = try XCTUnwrap(Bundle.main.path(forResource: "en", ofType: "lproj"))
         let bundle = try XCTUnwrap(Bundle(path: path))

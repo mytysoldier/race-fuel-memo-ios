@@ -142,3 +142,7 @@
 "creation.fueling.simple_help" = "ジェルの数とレース距離から補給地点の目安を計算します。不要な場合はジェルを削除できます。";
 
 "creation.save_help.distance" = "大会情報に戻って距離を1〜200kmに修正";
+
+"recap.title" = "レースの振り返り";
+"recap.intake" = "実際の補給";
+"recap.problem" = "レース中の問題";

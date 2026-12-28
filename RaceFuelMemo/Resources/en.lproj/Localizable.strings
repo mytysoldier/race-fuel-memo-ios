@@ -641,3 +641,7 @@
 
 "Race Dayを終了してください" = "End Race Day first";
 "進行中のレースを削除する前に、Race Dayを終了してください。" = "End Race Day before deleting the active race.";
+
+"recap.title" = "Race recap";
+"recap.intake" = "Actual fueling";
+"recap.problem" = "Race issues";

@@ -81,12 +81,21 @@ final class RaceCardRenderer {
     }
 
     func image(page: Int, scale: CGFloat = 2) -> UIImage {
+        Self.imageRenderer(size: Self.pageSize, scale: scale).image { context in
+            self.draw(page: page, context: context.cgContext)
+        }
+    }
+
+    private static func imageRenderer(size: CGSize, scale: CGFloat) -> UIGraphicsImageRenderer {
         let settings = UIGraphicsImageRendererFormat()
         settings.scale = scale
         settings.opaque = true
-        return UIGraphicsImageRenderer(size: Self.pageSize, format: settings).image { context in
-            draw(page: page, context: context.cgContext)
-        }
+        return UIGraphicsImageRenderer(size: size, format: settings)
+    }
+
+    private static func pngData(_ image: UIImage) throws -> Data {
+        guard let data = image.pngData() else { throw RaceCardError.generationFailed }
+        return data
     }
 
     func export() throws -> RaceCardExport {
@@ -141,7 +150,7 @@ final class RaceCardRenderer {
     private func writeImage(page: Int, directory: URL) throws -> URL {
         try autoreleasepool {
             let url = directory.appendingPathComponent("\(format.title)-\(page + 1).png")
-            guard let data = image(page: page).pngData() else { throw RaceCardError.generationFailed }
+            let data = try Self.pngData(image(page: page))
             try data.write(to: url, options: .atomic)
             return url
         }
@@ -238,5 +247,49 @@ class RaceCardPrintRenderer: UIPrintPageRenderer {
                 source.drawBand(index: index, rect: rect, context: context)
             }
         }
+    }
+}
+
+extension RaceCardRenderer {
+    /// A single 4:5 image for preview and sharing. No PDF or temporary files.
+    static func recapPNG(_ card: RaceRecapCard) throws -> Data {
+        let size = CGSize(width: 540, height: 675)
+        let image = imageRenderer(size: size, scale: 2).image { renderer in
+            let context = renderer.cgContext
+            let teal = UIColor(red: 0.05, green: 0.27, blue: 0.36, alpha: 1)
+            context.setFillColor(UIColor.white.cgColor)
+            context.fill(CGRect(origin: .zero, size: size))
+            context.setFillColor(teal.cgColor)
+            context.fill(CGRect(x: 0, y: 0, width: size.width, height: 186))
+
+            // Each field has its own line. Truncate at the measured glyph boundary.
+            func line(_ text: String, y: CGFloat, font: UIFont, color: UIColor) {
+                let style = NSMutableParagraphStyle()
+                style.lineBreakMode = .byTruncatingTail
+                let rect = CGRect(x: 30, y: y, width: size.width - 60, height: ceil(font.lineHeight) + 4)
+                text.draw(in: rect, withAttributes: [
+                    .font: font, .foregroundColor: color, .paragraphStyle: style
+                ])
+            }
+
+            line(card.title, y: 20, font: .boldSystemFont(ofSize: 17), color: .white)
+            line(card.raceName, y: 50, font: .boldSystemFont(ofSize: 32), color: .white)
+            line(card.raceInfo, y: 99, font: .systemFont(ofSize: 18), color: .white)
+            if let goal = card.goal {
+                line(goal, y: 135, font: .monospacedDigitSystemFont(ofSize: 22, weight: .semibold), color: .white)
+            }
+            var y: CGFloat = 208
+            for section in card.sections {
+                line(section.title, y: y, font: .boldSystemFont(ofSize: 21), color: teal)
+                y += 37
+                for record in section.lines {
+                    line(record, y: y, font: .systemFont(ofSize: 19), color: .black)
+                    y += 36
+                }
+                y += 22
+            }
+            line("Running Race Mate", y: 630, font: .boldSystemFont(ofSize: 16), color: teal)
+        }
+        return try pngData(image)
     }
 }

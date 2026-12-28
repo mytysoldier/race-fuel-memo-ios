@@ -148,3 +148,52 @@ enum RaceCardError: LocalizedError {
         }
     }
 }
+
+/// Shareable fields only. RacePlan has a goal but no recorded finish time or delta.
+struct RaceRecapCard {
+    let title: String
+    let raceName: String
+    let raceInfo: String
+    let goal: String?
+    let sections: [RaceCardSection]
+
+    init?(plan: RacePlan, bundle: Bundle = .main) {
+        func label(_ key: String) -> String {
+            bundle.localizedString(forKey: key, value: nil, table: nil)
+        }
+
+        // Reserve space for both kinds even if there are many more intakes than problems.
+        let groups = Dictionary(grouping: plan.fuelingReview, by: \.kind)
+        let summaries = [FuelingReviewEntry.Kind.intake, .problem].compactMap { kind -> RaceCardSection? in
+            let records = (groups[kind] ?? []).compactMap { entry -> (distance: Double?, text: String)? in
+                let distance = entry.distanceKm.flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
+                let details = Self.singleLine(entry.details)
+                guard distance != nil || !details.isEmpty else { return nil }
+                let parts = [distance.map(RacePlanCalculator.formatDistance), details]
+                return (distance, parts.compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "  ·  "))
+            }.sorted { ($0.distance ?? .infinity) < ($1.distance ?? .infinity) }
+            guard !records.isEmpty else { return nil }
+            let lines = records.prefix(4).map(\.text)
+            let count = records.count > lines.count ? "\(lines.count)/\(records.count)" : "\(records.count)"
+            let heading = label(kind == .intake ? "recap.intake" : "recap.problem")
+            return RaceCardSection(title: "\(heading)  (\(count))", lines: lines)
+        }
+        guard !summaries.isEmpty else { return nil }
+        sections = summaries
+        title = label("recap.title")
+        raceName = Self.singleLine(plan.name)
+        let date = DateFormatter()
+        date.dateFormat = "yyyy.MM.dd"
+        date.calendar = Calendar(identifier: .gregorian)
+        let distance = plan.distanceKm.isFinite && plan.distanceKm > 0
+            ? RacePlanCalculator.formatDistance(plan.distanceKm) : nil
+        raceInfo = [date.string(from: plan.raceDate), distance].compactMap { $0 }.joined(separator: "  ·  ")
+        let seconds = plan.activeTargetSeconds
+        goal = seconds > 0 ? label("race_create.section.target_time") + "  " +
+            String(format: "%02ld:%02ld:%02ld", seconds / 3600, seconds / 60 % 60, seconds % 60) : nil
+    }
+
+    private static func singleLine(_ text: String) -> String {
+        text.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+    }
+}
