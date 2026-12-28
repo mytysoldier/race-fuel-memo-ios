@@ -146,17 +146,16 @@ final class RacePreparationUITests: XCTestCase {
         if export {
             // Only run on a disposable simulator. Never confirm an unknown provider.
             tap(app.buttons["recap.save"])
-            let local = app.descendants(matching: .any).matching(NSPredicate(
-                format: "label IN %@", ["On My iPhone", "このiPhone内"])).firstMatch
+            let local = app.otherElements.matching(NSPredicate(
+                format: "identifier IN %@", [
+                    "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: On My iPhone",
+                    "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: このiPhone内"
+                ])).firstMatch
             XCTAssertTrue(local.waitForExistence(timeout: 15), app.debugDescription)
-            if !app.navigationBars.descendants(matching: .any).matching(NSPredicate(
-                format: "label IN %@", ["On My iPhone", "このiPhone内"])).firstMatch.exists {
-                local.tap()
-            }
-            let bar = app.navigationBars.matching(NSPredicate(
-                format: "identifier IN %@ OR label IN %@", ["On My iPhone", "このiPhone内"],
-                ["On My iPhone", "このiPhone内"])).firstMatch
-            XCTAssertTrue(bar.waitForExistence(timeout: 8), app.debugDescription)
+            let bar = local.navigationBars["FullDocumentManagerViewControllerNavigationBar"]
+            XCTAssertTrue(bar.staticTexts.matching(NSPredicate(
+                format: "label IN %@", ["On My iPhone", "このiPhone内"]
+            )).firstMatch.waitForExistence(timeout: 8), app.debugDescription)
             let save = bar.buttons.matching(NSPredicate(format: "label IN %@", ["Save", "保存"])).firstMatch
             XCTAssertTrue(save.waitForExistence(timeout: 5), app.debugDescription)
             save.tap()

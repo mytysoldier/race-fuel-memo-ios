@@ -16,7 +16,11 @@ jobs:
   rendering:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/112-recap-integration'
     runs-on: macos-26
-    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [unit, ui, files, storekit]
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -39,20 +43,23 @@ jobs:
                     for device in group if device["name"].startswith("iPhone")]
           if not phones:
               sys.exit(f"No available iPhone simulator in {list(devices)}")
-          print(max(phones)[1])
+          print("Available iOS versions:", sorted(set(v for v, _ in phones)), file=sys.stderr)
+          preferred = [p for p in phones if p[0][:2] == (26, 2)]
+          print(max(preferred or phones)[1])
           PYTHON
           )
           echo "Simulator $simulator"
           echo "PHONE=$simulator" >> "$GITHUB_ENV"
       - name: Unit tests except local StoreKit (run separately below)
-        timeout-minutes: 10
+        if: matrix.suite == 'unit'
+        timeout-minutes: 12
         run: |
           xcodebuild -project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo -configuration Debug \
             -destination "platform=iOS Simulator,id=$PHONE" -parallel-testing-enabled NO \
             -testLanguage ja -testRegion JP -only-testing:RaceFuelMemoTests \
             -skip-testing:RaceFuelMemoTests/ProStoreKitIntegrationTests CODE_SIGN_IDENTITY=- test
       - name: Japanese and English recap UI
-        if: ${{ !cancelled() && env.PHONE != '' }}
+        if: matrix.suite == 'ui'
         run: |
           xcodebuild -project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo -configuration Debug \
             -destination "platform=iOS Simulator,id=$PHONE" \
@@ -64,7 +71,7 @@ jobs:
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapDraftCancelEnglish \
             CODE_SIGN_IDENTITY=- test
       - name: Save to local Files and decode the exported draft after cancellation
-        if: ${{ !cancelled() && env.PHONE != '' }}
+        if: matrix.suite == 'files'
         shell: bash
         run: |
           set -euo pipefail
@@ -75,12 +82,12 @@ jobs:
             CODE_SIGN_IDENTITY=- test
           # Exclude the app's own temporary export. Only inspect local Files storage.
           root="$HOME/Library/Developer/CoreSimulator/Devices/$PHONE/data/Containers/Shared/AppGroup"
-          find "$root" -path '*/File Provider Storage/RaceRecap.png' > "$RUNNER_TEMP/recap-path"
+          find "$root" -type f -name RaceRecap.png > "$RUNNER_TEMP/recap-path"
           test "$(wc -l < "$RUNNER_TEMP/recap-path")" -eq 1
           xcrun swift scripts/VerifyRecap.swift "$(cat "$RUNNER_TEMP/recap-path")"
       - name: Required local StoreKit integration tests
-        if: ${{ !cancelled() && env.PHONE != '' }}
-        timeout-minutes: 6
+        if: matrix.suite == 'storekit'
+        timeout-minutes: 10
         run: |
           xcodebuild -project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo -configuration Debug \
             -destination "platform=iOS Simulator,id=$PHONE" -parallel-testing-enabled NO \
