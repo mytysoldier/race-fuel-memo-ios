@@ -16,20 +16,19 @@ jobs:
   rendering:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/112-recap-integration'
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - name: Build and test Race Card and recap export
+      - name: Select disposable simulator and verify checkout
         shell: bash
         run: |
           set -euo pipefail
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
           xcodebuild -version
-          project=(-project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo)
           xcrun simctl list devices available --json > "$RUNNER_TEMP/devices.json"
           simulator=$(python3 - "$RUNNER_TEMP/devices.json" <<'PYTHON'
           import json, sys
@@ -44,18 +43,28 @@ jobs:
           PYTHON
           )
           echo "Simulator $simulator"
-          xcodebuild "${project[@]}" -configuration Debug \
-            -destination "platform=iOS Simulator,id=$simulator" \
+          echo "PHONE=$simulator" >> "$GITHUB_ENV"
+      - name: Unit tests except local StoreKit (run separately below)
+        timeout-minutes: 10
+        run: |
+          xcodebuild -project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo -configuration Debug \
+            -destination "platform=iOS Simulator,id=$PHONE" -parallel-testing-enabled NO \
+            -testLanguage ja -testRegion JP -only-testing:RaceFuelMemoTests \
+            -skip-testing:RaceFuelMemoTests/ProStoreKitIntegrationTests CODE_SIGN_IDENTITY=- test
+      - name: Japanese and English recap UI
+        if: ${{ !cancelled() && env.PHONE != '' }}
+        run: |
+          xcodebuild -project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo -configuration Debug \
+            -destination "platform=iOS Simulator,id=$PHONE" \
             -testLanguage ja -testRegion JP -parallel-testing-enabled NO \
-            -only-testing:RaceFuelMemoTests \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapFreeReviewRemainsAvailable \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapProPreviewAndFiles \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapProShare \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapDraftCancelJapanese \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapDraftCancelEnglish \
-            CODE_SIGNING_ALLOWED=NO test
-          echo "PHONE=$simulator" >> "$GITHUB_ENV"
+            CODE_SIGN_IDENTITY=- test
       - name: Save to local Files and decode the exported draft after cancellation
+        if: ${{ !cancelled() && env.PHONE != '' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -63,9 +72,16 @@ jobs:
             -configuration Debug -destination "platform=iOS Simulator,id=$PHONE" \
             -testLanguage en -testRegion US -parallel-testing-enabled NO \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapLocalExport \
-            CODE_SIGNING_ALLOWED=NO test
+            CODE_SIGN_IDENTITY=- test
           # Exclude the app's own temporary export. Only inspect local Files storage.
           root="$HOME/Library/Developer/CoreSimulator/Devices/$PHONE/data/Containers/Shared/AppGroup"
           find "$root" -path '*/File Provider Storage/RaceRecap.png' > "$RUNNER_TEMP/recap-path"
           test "$(wc -l < "$RUNNER_TEMP/recap-path")" -eq 1
           xcrun swift scripts/VerifyRecap.swift "$(cat "$RUNNER_TEMP/recap-path")"
+      - name: Required local StoreKit integration tests
+        if: ${{ !cancelled() && env.PHONE != '' }}
+        timeout-minutes: 6
+        run: |
+          xcodebuild -project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo -configuration Debug \
+            -destination "platform=iOS Simulator,id=$PHONE" -parallel-testing-enabled NO \
+            -only-testing:RaceFuelMemoTests/ProStoreKitIntegrationTests CODE_SIGN_IDENTITY=- test
