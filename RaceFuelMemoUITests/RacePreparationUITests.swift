@@ -99,12 +99,22 @@ final class RacePreparationUITests: XCTestCase {
         XCTAssertTrue(image.label.contains("Water"))
         XCTAssertFalse(image.label.contains("Private memo"))
         tap(app.buttons["recap.save"])
-        let cancel = app.buttons.matching(NSPredicate(format: "label IN %@", ["キャンセル", "Cancel"])).firstMatch
-        XCTAssertTrue(cancel.waitForExistence(timeout: 15))
-        cancel.tap()
+        // The system picker can use a close icon instead of a localized Cancel button.
+        // Verify the exported filename or a Files destination without writing to it.
+        let destination = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label BEGINSWITH %@ OR value BEGINSWITH %@ OR label IN %@",
+            "RaceRecap", "RaceRecap", ["このiPhone内", "On My iPhone", "iCloud Drive", "ブラウズ", "Browse"]
+        )).firstMatch
+        XCTAssertTrue(destination.waitForExistence(timeout: 20), app.debugDescription)
+    }
+
+    func testRecapProShare() {
+        openRecap()
         tap(app.buttons["recap.share"])
         XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10)
-            || app.buttons["コピー"].exists || app.buttons["Copy"].exists)
+            || app.buttons["コピー"].exists || app.buttons["Copy"].exists
+            || app.buttons["ファイルに保存"].exists || app.buttons["Save to Files"].exists,
+            app.debugDescription)
     }
 
     func testRaceDayPauseAndRestore() {

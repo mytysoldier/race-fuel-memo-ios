@@ -51,4 +51,5 @@ jobs:
             -only-testing:RaceFuelMemoTests/ProStoreTests/testEveryAdvancedFeatureRequiresVerifiedEntitlementAndRefundClosesAccess \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapFreeReviewRemainsAvailable \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapProPreviewAndFiles \
+            -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapProShare \
             CODE_SIGNING_ALLOWED=NO test
