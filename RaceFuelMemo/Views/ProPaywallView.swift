@@ -219,6 +219,7 @@ struct ProFeatureButton: View {
     let feature: ProFeature
     let title: String
     var systemImage = "sparkles"
+    var identifier: String? = nil
     let action: () -> Void
 
     var body: some View {
@@ -228,7 +229,7 @@ struct ProFeatureButton: View {
             Label { Text(LocalizedStringKey(title)) + Text(" · Pro") } icon: { Image(systemName: systemImage) }
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .accessibilityIdentifier("pro.\(feature.rawValue)")
+        .accessibilityIdentifier(identifier ?? "pro.\(feature.rawValue)")
         .sheet(isPresented: $showsPaywall) { ProPaywallView(feature: feature) }
     }
 }

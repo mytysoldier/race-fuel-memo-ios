@@ -80,7 +80,7 @@ final class RacePreparationUITests: XCTestCase {
         tap(app.staticTexts["Warning race"])
         tap(app.buttons["問題と実際の補給を記録"])
         XCTAssertTrue(app.navigationBars["補給の振り返り"].waitForExistence(timeout: 10))
-        tap(app.buttons["pro.raceCard"])
+        tap(app.buttons["recap.preview"])
     }
 
     func testRecapFreeReviewRemainsAvailable() {

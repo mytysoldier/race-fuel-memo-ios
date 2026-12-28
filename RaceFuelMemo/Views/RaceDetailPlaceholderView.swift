@@ -1490,7 +1490,8 @@ private struct FuelingReviewView: View {
                     }
                 }
                 Section {
-                    ProFeatureButton(feature: .raceCard, title: "recap.preview", systemImage: "photo") {
+                    ProFeatureButton(feature: .raceCard, title: "recap.preview", systemImage: "photo",
+                                     identifier: "recap.preview") {
                         var draft = plan
                         draft.fuelingReview = entries
                         recap = RaceRecapCard(plan: draft)
