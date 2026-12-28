@@ -3,7 +3,7 @@ name: Race recap iOS tests
 on:
   pull_request:
     branches: [main]
-    types: [synchronize, reopened]
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   rendering:
-    if: github.event.pull_request.number == 113 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/110-race-recap-png'
+    if: github.event.pull_request.number == 114 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/111-race-recap-share'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
@@ -22,7 +22,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - name: Build and test Race Card and recap rendering
+      - name: Build and test Race Card and recap export
         shell: bash
         run: |
           set -euo pipefail
@@ -47,4 +47,9 @@ jobs:
             -destination "platform=iOS Simulator,id=$simulator" \
             -testLanguage ja -testRegion JP -parallel-testing-enabled NO \
             -only-testing:RaceFuelMemoTests/RaceCardRenderingTests \
+            -only-testing:RaceFuelMemoTests/ProStoreTests/testUnknownEntitlementDoesNotEnablePro \
+            -only-testing:RaceFuelMemoTests/ProStoreTests/testEveryAdvancedFeatureRequiresVerifiedEntitlementAndRefundClosesAccess \
+            -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapFreeReviewRemainsAvailable \
+            -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapProPreviewAndFiles \
+            -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapProShare \
             CODE_SIGNING_ALLOWED=NO test

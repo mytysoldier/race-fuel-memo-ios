@@ -268,3 +268,91 @@ private final class RaceCardPrintController: UIViewController, UIPrintInteractio
         return paper
     }
 }
+
+/// Keep the preview and both system actions tied to one immutable PNG.
+final class RaceRecapExport {
+    let url: URL
+    let image: UIImage
+
+    @MainActor
+    init(card: RaceRecapCard) throws {
+        let data = try RaceCardRenderer.recapPNG(card)
+        guard let image = UIImage(data: data) else { throw RaceCardError.generationFailed }
+        self.image = image
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("RaceRecap-\(UUID().uuidString)", isDirectory: true)
+        url = directory.appendingPathComponent("RaceRecap.png")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        do {
+            try data.write(to: url, options: .atomic)
+        } catch {
+            try? FileManager.default.removeItem(at: directory)
+            throw error
+        }
+    }
+
+    deinit { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+}
+
+struct RaceRecapView: View {
+    @Environment(ProStore.self) private var proStore
+    let card: RaceRecapCard?
+    @State private var output: RaceRecapExport?
+    @State private var action: RaceCardAction?
+    @State private var failure: String?
+
+    var body: some View {
+        Form {
+            if let card {
+                if let output {
+                    Section {
+                        Image(uiImage: output.image).resizable().scaledToFit()
+                            .accessibilityLabel(Text(verbatim: ([card.title, card.raceName, card.raceInfo]
+                                + [card.goal].compactMap { $0 }
+                                + card.sections.flatMap { [$0.title] + $0.lines }).joined(separator: "\n")))
+                            .accessibilityIdentifier("recap.image")
+                        Text("recap.notice").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    Section("保存・共有") {
+                        Button("画像をファイルに保存", systemImage: "photo") {
+                            guard proStore.canUse(.raceCard) else { return }
+                            action = .save([output.url])
+                        }
+                        .accessibilityIdentifier("recap.save")
+                        Button("画像を共有", systemImage: "square.and.arrow.up") {
+                            guard proStore.canUse(.raceCard) else { return }
+                            action = .share([output.url])
+                        }
+                        .accessibilityIdentifier("recap.share")
+                    }
+                } else {
+                    Button("再作成") { generate(card) }
+                }
+            } else {
+                Text("recap.empty")
+            }
+        }
+        .navigationTitle("recap.title")
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            if let card, output == nil { generate(card) }
+        }
+        .sheet(item: $action) { action in
+            RaceCardActionView(action: action) { error in
+                self.action = nil
+                failure = error
+            }
+        }
+        .alert("出力を完了できませんでした", isPresented: Binding(
+            get: { failure != nil }, set: { if !$0 { failure = nil } }
+        )) {
+            Button("OK", role: .cancel) { failure = nil }
+        } message: { Text(failure ?? "") }
+    }
+
+    private func generate(_ card: RaceRecapCard) {
+        guard proStore.canUse(.raceCard) else { return }
+        do { output = try RaceRecapExport(card: card) }
+        catch { failure = error.localizedDescription }
+    }
+}
