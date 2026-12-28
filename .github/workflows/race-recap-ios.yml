@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   rendering:
-    if: github.event.pull_request.number == 114 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/111-race-recap-share'
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/112-recap-integration'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
@@ -27,6 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
           xcodebuild -version
           project=(-project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo)
           xcrun simctl list devices available --json > "$RUNNER_TEMP/devices.json"
@@ -46,10 +47,25 @@ jobs:
           xcodebuild "${project[@]}" -configuration Debug \
             -destination "platform=iOS Simulator,id=$simulator" \
             -testLanguage ja -testRegion JP -parallel-testing-enabled NO \
-            -only-testing:RaceFuelMemoTests/RaceCardRenderingTests \
-            -only-testing:RaceFuelMemoTests/ProStoreTests/testUnknownEntitlementDoesNotEnablePro \
-            -only-testing:RaceFuelMemoTests/ProStoreTests/testEveryAdvancedFeatureRequiresVerifiedEntitlementAndRefundClosesAccess \
+            -only-testing:RaceFuelMemoTests \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapFreeReviewRemainsAvailable \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapProPreviewAndFiles \
             -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapProShare \
+            -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapDraftCancelJapanese \
+            -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapDraftCancelEnglish \
             CODE_SIGNING_ALLOWED=NO test
+          echo "PHONE=$simulator" >> "$GITHUB_ENV"
+      - name: Save to local Files and decode the exported draft after cancellation
+        shell: bash
+        run: |
+          set -euo pipefail
+          TEST_RUNNER_RECAP_DISPOSABLE=1 xcodebuild -project RaceFuelMemo.xcodeproj -scheme RaceFuelMemo \
+            -configuration Debug -destination "platform=iOS Simulator,id=$PHONE" \
+            -testLanguage en -testRegion US -parallel-testing-enabled NO \
+            -only-testing:RaceFuelMemoUITests/RacePreparationUITests/testRecapLocalExport \
+            CODE_SIGNING_ALLOWED=NO test
+          # Exclude the app's own temporary export. Only inspect local Files storage.
+          root="$HOME/Library/Developer/CoreSimulator/Devices/$PHONE/data/Containers/Shared/AppGroup"
+          find "$root" -path '*/File Provider Storage/RaceRecap.png' > "$RUNNER_TEMP/recap-path"
+          test "$(wc -l < "$RUNNER_TEMP/recap-path")" -eq 1
+          xcrun swift scripts/VerifyRecap.swift "$(cat "$RUNNER_TEMP/recap-path")"

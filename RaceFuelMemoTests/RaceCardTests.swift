@@ -128,6 +128,10 @@ final class RaceCardRenderingTests: XCTestCase {
                 RaceCardSection(title: ja ? "レース中の問題  (1)" : "Race issues  (1)",
                                 lines: ["18km  ·  足攣り"])
             ])
+            var redacted = plan
+            redacted.memo = ""
+            let withoutMemo = try XCTUnwrap(RaceRecapCard(plan: redacted, bundle: bundle))
+            XCTAssertEqual(try RaceCardRenderer.recapPNG(card), try RaceCardRenderer.recapPNG(withoutMemo))
             try assertSingleRecapPNG(card)
         }
         let regular = try RaceCardDocument(plan: plan, pacePlanID: plan.selectedPacePlanID, audience: .runner)
@@ -177,6 +181,29 @@ final class RaceCardRenderingTests: XCTestCase {
         let image = try XCTUnwrap(CGImageSourceCreateImageAtIndex(source, 0, nil))
         XCTAssertEqual(image.width, 1080)
         XCTAssertEqual(image.height, 1350)
+
+        // A missing goal, long record or second section must not merge rows.
+        // Count separated ink bands against the left margin's background.
+        var pixels = [UInt8](repeating: 0, count: image.width * image.height)
+        try pixels.withUnsafeMutableBytes { buffer in
+            let context = try XCTUnwrap(CGContext(data: buffer.baseAddress, width: image.width,
+                height: image.height, bitsPerComponent: 8, bytesPerRow: image.width,
+                space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
+            context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        }
+        var gap = 10
+        var rows = 0
+        for y in 0..<image.height {
+            let start = y * image.width
+            let background = Int(pixels[start])
+            let ink = pixels[start..<(start + image.width)].contains { abs(Int($0) - background) > 50 }
+            if ink {
+                if gap >= 10 { rows += 1 }
+                gap = 0
+            } else { gap += 1 }
+        }
+        let expected = 4 + (card.goal == nil ? 0 : 1) + card.sections.reduce(0) { $0 + 1 + $1.lines.count }
+        XCTAssertEqual(rows, expected, "Title, name, info, optional goal, sections and footer must remain separate")
     }
 
     func testEnglishLocalizationIncludesCardAndNotificationFormats() throws {
