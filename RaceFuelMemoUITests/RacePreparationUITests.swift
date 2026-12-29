@@ -74,12 +74,25 @@ final class RacePreparationUITests: XCTestCase {
         add(attachment)
     }
 
-    private func openRecap() {
+    private func openReview(english: Bool = false) {
+        if english {
+            app.launchArguments = app.launchArguments.map {
+                $0 == "(ja)" ? "(en)" : ($0 == "ja_JP" ? "en_US" : $0)
+            }
+        }
         app.launchArguments += ["--preparation-fixture", "--recap-fixture"]
         app.launch()
         tap(app.staticTexts["Warning race"])
-        tap(app.buttons["問題と実際の補給を記録"])
-        XCTAssertTrue(app.navigationBars["補給の振り返り"].waitForExistence(timeout: 10))
+        enterReview(english: english)
+    }
+
+    private func enterReview(english: Bool) {
+        tap(app.buttons[english ? "Record problems and actual fueling" : "問題と実際の補給を記録"])
+        XCTAssertTrue(app.navigationBars[english ? "Fueling review" : "補給の振り返り"].waitForExistence(timeout: 10))
+    }
+
+    private func openRecap() {
+        openReview()
         tap(app.buttons["recap.preview"])
     }
 
@@ -106,6 +119,75 @@ final class RacePreparationUITests: XCTestCase {
             "RaceRecap", "RaceRecap", ["このiPhone内", "On My iPhone", "iCloud Drive", "ブラウズ", "Browse"]
         )).firstMatch
         XCTAssertTrue(destination.waitForExistence(timeout: 20), app.debugDescription)
+    }
+
+    func testRecapDraftCancelJapanese() { checkDraft(english: false, export: false) }
+
+    func testRecapDraftCancelEnglish() { checkDraft(english: true, export: false) }
+
+    #if targetEnvironment(simulator)
+    func testRecapLocalExport() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["RECAP_DISPOSABLE"] == "1")
+        checkDraft(english: true, export: true)
+    }
+    #endif
+
+    private func checkDraft(english: Bool, export: Bool) {
+        openReview(english: english)
+        let field = app.textFields.matching(NSPredicate(format: "value == %@", "Water")).firstMatch
+        tap(field)
+        field.typeText(" 7824")
+        tap(app.buttons["recap.preview"])
+        let image = app.images["recap.image"]
+        XCTAssertTrue(image.waitForExistence(timeout: 10))
+        XCTAssertTrue(image.label.contains(english ? "Race recap" : "レースの振り返り"))
+        XCTAssertTrue(image.label.contains("7824"))
+        XCTAssertFalse(image.label.contains("Private memo"))
+        if export {
+            // Only run on a disposable simulator. Never confirm an unknown provider.
+            tap(app.buttons["recap.save"])
+            // The remote picker can appear before its provider hierarchy is populated.
+            // A picker alone never authorizes a write.
+            let barID = "FullDocumentManagerViewControllerNavigationBar"
+            let picker = app.navigationBars.matching(identifier: barID).firstMatch
+            guard picker.waitForExistence(timeout: 20) else {
+                return XCTFail("Files navigation bar unavailable after recap.save\n\(app.debugDescription)")
+            }
+            let local = app.otherElements.matching(NSPredicate(
+                format: "identifier IN %@", [
+                    "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: On My iPhone",
+                    "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: このiPhone内"
+                ])).firstMatch
+            guard local.waitForExistence(timeout: 15) else {
+                return XCTFail("Files appeared without a verified LocalStorage root\n\(app.debugDescription)")
+            }
+            let bar = local.navigationBars[barID]
+            let localTitle = bar.staticTexts.matching(NSPredicate(
+                format: "label IN %@", ["On My iPhone", "このiPhone内"]
+            )).firstMatch
+            guard localTitle.waitForExistence(timeout: 8) else {
+                return XCTFail("LocalStorage title missing\n\(app.debugDescription)")
+            }
+            let save = bar.buttons.matching(NSPredicate(format: "label IN %@", ["Save", "保存"])).firstMatch
+            guard save.waitForExistence(timeout: 5),
+                  save.wait(for: \.isEnabled, toEqual: true, timeout: 5),
+                  save.wait(for: \.isHittable, toEqual: true, timeout: 5),
+                  local.exists, localTitle.exists else {
+                return XCTFail("Local destination and actionable Save not confirmed\n\(app.debugDescription)")
+            }
+            save.tap()
+            XCTAssertTrue(bar.waitForNonExistence(timeout: 10))
+        }
+        let title = english ? "Race recap" : "レースの振り返り"
+        tap(app.navigationBars[title].buttons.firstMatch)
+        tap(app.buttons[english ? "Cancel" : "キャンセル"])
+        enterReview(english: english)
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        tap(app.buttons["recap.preview"])
+        XCTAssertTrue(image.waitForExistence(timeout: 10))
+        XCTAssertTrue(image.label.contains("Water"))
+        XCTAssertFalse(image.label.contains("7824"))
+        XCTAssertFalse(image.label.contains("Private memo"))
     }
 
     func testRecapProShare() {

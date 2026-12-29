@@ -1,0 +1,29 @@
+{
+  "configurations": [
+    {
+      "id": "42ED4908-7C4D-4F3E-BBEC-2D7D6203A072",
+      "name": "All tests",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {},
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:RaceFuelMemo.xcodeproj",
+        "identifier": "8A1A00CC2DFF000200000001",
+        "name": "RaceFuelMemoUITests"
+      },
+      "parallelizable": false
+    },
+    {
+      "target": {
+        "containerPath": "container:RaceFuelMemo.xcodeproj",
+        "identifier": "8A1A00482DFF000200000001",
+        "name": "RaceFuelMemoTests"
+      },
+      "parallelizable": false
+    }
+  ],
+  "version": 1
+}

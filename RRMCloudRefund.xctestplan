@@ -1,0 +1,41 @@
+{
+  "configurations" : [
+    {
+      "id" : "625EDCF1-383B-48FD-BE38-6B8A3553C8BD",
+      "name" : "Local StoreKit ja-JP",
+      "options" : {}
+    }
+  ],
+  "defaultOptions" : {
+    "defaultTestExecutionTimeAllowance" : 180,
+    "environmentVariableEntries" : [
+      {
+        "key" : "RRM_CLOUD_REFUND",
+        "value" : "1"
+      }
+    ],
+    "language" : "ja",
+    "maximumTestExecutionTimeAllowance" : 180,
+    "region" : "JP",
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:RaceFuelMemo.xcodeproj",
+      "identifier" : "8A1A00042DFF000200000001",
+      "name" : "RaceFuelMemo"
+    },
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "selectedTests" : [
+        "ProStoreKitIntegrationTests/testLocalProductPurchaseRestartAndRefund()"
+      ],
+      "target" : {
+        "containerPath" : "container:RaceFuelMemo.xcodeproj",
+        "identifier" : "8A1A00482DFF000200000001",
+        "name" : "RaceFuelMemoTests"
+      }
+    }
+  ],
+  "version" : 1
+}

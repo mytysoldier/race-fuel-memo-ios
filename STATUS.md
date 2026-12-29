@@ -13,7 +13,7 @@
 | 直前の公開版 | 1.2.5（2026-12-07公開）。入力案内と補給説明の改善、「ランの足あと」への案内 |
 | リポジトリ内バージョン | `MARKETING_VERSION = 1.2.1`、`CURRENT_PROJECT_VERSION = 1`（`RaceFuelMemo.xcodeproj/project.pbxproj`。最終更新は 2026-11-07 の 1.2.1 設定） |
 | 審査・公開 | App Store Connect は手動リリース。2026-12-12 23:21 JST に新しい提出が審査通過済み、との共有あり。2026-12-20 時点の公開ストアは 1.2.6 のため、通過後に公開操作が行われたと判断できる。App Store Connect 管理画面そのものは今回未確認 |
-| GitHub | #110 は #113 でマージ済み。#111 着手時の main は 5079a53 |
+| GitHub | #110・#111 は #113・#114 でマージ済み。#112 統合QAの基点は a97a9b9 |
 
 ### バージョン差分
 
@@ -62,9 +62,17 @@
 
 姉妹アプリ側の関連: 走行中の補給通知は `mytysoldier/race-fuel-timer`。#106 のコメントで、前半オーバーペース時の補給リマインドは姉妹アプリ側の次のリリース候補（race-fuel-timer#242）とされている。
 
+### #112 統合QA（PR #115、12/28）
+
+- `46c9a2f` の GitHub Actions は単体130件、日英UI5件、Files実保存とPNG再読込・OCR、Ask to Buy が成功。購入・ProStore再生成・復元・返金は3回ともランナー割当前にキャンセル。
+- 同SHAの Xcode Cloud Build 1 は47分で失敗（24 Test Failures、警告5件）。英語環境で日本語を期待する既存テストが失敗し、返金シナリオは実行開始後10分でタイムアウト。停止箇所は未確定。
+- `2ac8888` の[独立レビュー](https://github.com/mytysoldier/race-fuel-memo-ios/pull/115#issuecomment-8147778130)は指摘なし。[GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52279067527) は失敗。単体130件と日英UI5件が成功。Filesはローカル保存先の確認前に失敗。Ask to Buy と返金はランナー割当前キャンセルで未実行。
+- `2868279` の[GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52287678461) は失敗。返金（ja-JP、8.545秒、1件成功）、Ask to Buy、日英UI5件は成功。Filesはランナー割当前キャンセル。単体は XCTest 60件中3件失敗（44 assertions）、Swift Testing 70件中6件失敗（23 issues）。日本語指定でも英語出力を確認。PDFを含む全失敗の原因は未確定。
+- #112 は既定全件を維持し、単体専用の非既定 `RRMJapaneseUnits` を追加。対象130件と独立した StoreKit 2件を同じ SHA で検証する。ProStore 再生成は同一プロセス内。アプリ再起動は未確認。配布なし。
+
 ## 次にやること
 
-1. #111 の最新headでSimulatorテスト・独立レビューを確認。マージ後に #112 の統合QA（実機での日英表示、保存先・共有先の確認を含む）を進める。#106 は継続。
+1. #112 の最新headで全単体・日英UI・Files再読込と独立レビューを確認する。ピッカー表示だけでは保存成功としない。結果は #106・#112 に記録。実機目視、Apple側の履歴・署名・配布先確認は未完了。申請案は [日英メモ](docs/recap-qa.md) を参照。
 2. リポジトリの `MARKETING_VERSION` / ビルド番号を、公開中の 1.2.6 と次の提出予定に合わせて更新する。
 3. #57 の残確認（実機の Live Activity、通知、復元）を進め、完了条件を満たしたら Issue を閉じるか判断する。
 4. #47 の実機 Sandbox（新規購入・復元・キャンセル・保留・失敗）は、ユーザーが購入テストを許可したときに実施する。
