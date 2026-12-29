@@ -105,6 +105,46 @@ final class RacePreparationUITests: XCTestCase {
         XCTAssertTrue(app.textFields["例：足攣り、失速"].waitForExistence(timeout: 5))
     }
 
+    func testFreeReviewDeleteAndSave() {
+        app.launchArguments.removeAll { $0 == "--pro-ui-testing" }
+        openReview()
+        tap(app.buttons["問題を追加"])
+        let distance = app.cells.containing(.button, identifier: "問題を削除").textFields["未入力"]
+        tap(distance)
+        distance.typeText("9999")
+        let save = app.buttons["保存"]
+        XCTAssertFalse(save.isEnabled)
+        let problem = app.buttons["問題を削除"]
+        tap(problem)
+        XCTAssertTrue(problem.waitForNonExistence(timeout: 5))
+        let water = app.textFields.matching(NSPredicate(format: "value == %@", "Water")).firstMatch
+        XCTAssertTrue(water.exists)
+        tap(save)
+        enterReview(english: false)
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        XCTAssertFalse(problem.exists)
+        tap(app.buttons["補給を削除"])
+        tap(save)
+        enterReview(english: false)
+        XCTAssertFalse(water.exists)
+        XCTAssertFalse(app.buttons["補給を削除"].exists)
+    }
+
+    func testReviewDeletePreviewAndCancelEnglish() {
+        openReview(english: true)
+        tap(app.buttons["Add problem"])
+        tap(app.buttons["Delete problem"])
+        tap(app.buttons["Delete fueling entry"])
+        tap(app.buttons["recap.preview"])
+        let empty = "Enter a detail or distance for a fueling entry or race issue to create a card."
+        XCTAssertTrue(app.staticTexts[empty].waitForExistence(timeout: 10))
+        tap(app.navigationBars["Race recap"].buttons.firstMatch)
+        tap(app.buttons["Cancel"])
+        enterReview(english: true)
+        let water = app.textFields.matching(NSPredicate(format: "value == %@", "Water")).firstMatch
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+    }
+
     func testRecapProPreviewAndFiles() {
         openRecap()
         let image = app.images["recap.image"]
