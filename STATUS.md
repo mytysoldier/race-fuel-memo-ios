@@ -1,6 +1,6 @@
 # Running Race Mate 開発状況
 
-- 最終更新: 2026-12-28 (JST)
+- 最終更新: 2026-12-29 (JST)
 - 対象: iOSアプリ Running Race Mate（リポジトリ `mytysoldier/race-fuel-memo-ios`）
 
 ## 公開・審査ステータス
@@ -11,16 +11,16 @@
 | 公開URL | https://apps.apple.com/jp/app/running-race-mate/id6790132508 |
 | 1.2.6の更新内容（ストア表示） | Proに Race Day を追加。通過地点・補給・関門の予定確認と Live Activity。距離入力の誤りを確認画面から修正しやすくした |
 | 直前の公開版 | 1.2.5（2026-12-07公開）。入力案内と補給説明の改善、「ランの足あと」への案内 |
-| リポジトリ内バージョン | `MARKETING_VERSION = 1.2.1`、`CURRENT_PROJECT_VERSION = 1`（`RaceFuelMemo.xcodeproj/project.pbxproj`。最終更新は 2026-11-07 の 1.2.1 設定） |
-| 審査・公開 | App Store Connect は手動リリース。2026-12-12 23:21 JST に新しい提出が審査通過済み、との共有あり。2026-12-20 時点の公開ストアは 1.2.6 のため、通過後に公開操作が行われたと判断できる。App Store Connect 管理画面そのものは今回未確認 |
-| GitHub | #110・#111 は #113・#114 でマージ済み。#112 統合QAの基点は a97a9b9 |
+| リポジトリ内バージョン | `MARKETING_VERSION = 1.2.7`、`CURRENT_PROJECT_VERSION = 1`（アプリとWidgetが継承するリリース候補。Xcode Cloudで新規ビルド番号を設定） |
+| 審査・公開 | 2026-12-29 JST に App Store Connect で公開中1.2.6（Ready for Distribution）、最新TestFlight 1.2.6 (1) を確認。1.2.7 は未配布・未提出・未公開。審査提出と公開は本人の最終判断後のみ。 |
+| GitHub | #110・#111 は #113・#114 でマージ済み。#112 統合QAは #115 でマージ済み（c303f1668b5eff55b860af27b8359c544a77ac05）、内部配布・申請準備は継続。 |
 
 ### バージョン差分
 
-- 公開ストアは **1.2.6**、リポジトリの `MARKETING_VERSION` は **1.2.1** のまま。
+- 公開ストアは **1.2.6**、リポジトリの `MARKETING_VERSION` は次の候補 **1.2.7**。公開版と候補版は別。
 - 1.2.2 以降の提出では、アーカイブ時にバージョンを指定し、ソース上の `MARKETING_VERSION` を上げていない運用が続いていた（例: PR #105 で署名付き 1.2.6 (1) アーカイブを作成）。
 - 依頼時点の共有では「ストア公開中は 1.2.5」とあったが、2026-12-20 の公開情報では 1.2.6。
-- 次の提出前に、リポジトリのバージョン表記を公開版・提出予定版と揃える必要がある。
+- 次は 1.2.7 の新規署名済みアーカイブを作成し、アプリ・Widgetの版数とビルド番号、本人用TestFlight配布を確認する。
 
 ## 課金状態
 
@@ -62,18 +62,18 @@
 
 姉妹アプリ側の関連: 走行中の補給通知は `mytysoldier/race-fuel-timer`。#106 のコメントで、前半オーバーペース時の補給リマインドは姉妹アプリ側の次のリリース候補（race-fuel-timer#242）とされている。
 
-### #112 統合QA（PR #115、12/28）
+### #112 統合QA（PR #115、12/28–29）
 
 - `46c9a2f` の GitHub Actions は単体130件、日英UI5件、Files実保存とPNG再読込・OCR、Ask to Buy が成功。購入・ProStore再生成・復元・返金は3回ともランナー割当前にキャンセル。
 - 同SHAの Xcode Cloud Build 1 は47分で失敗（24 Test Failures、警告5件）。英語環境で日本語を期待する既存テストが失敗し、返金シナリオは実行開始後10分でタイムアウト。停止箇所は未確定。
 - `2ac8888` の[独立レビュー](https://github.com/mytysoldier/race-fuel-memo-ios/pull/115#issuecomment-8147778130)は指摘なし。[GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52279067527) は失敗。単体130件と日英UI5件が成功。Filesはローカル保存先の確認前に失敗。Ask to Buy と返金はランナー割当前キャンセルで未実行。
 - `2868279` の[GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52287678461) は失敗。返金（ja-JP、8.545秒、1件成功）、Ask to Buy、日英UI5件は成功。Filesはランナー割当前キャンセル。単体は XCTest 60件中3件失敗（44 assertions）、Swift Testing 70件中6件失敗（23 issues）。日本語指定でも英語出力を確認。PDFを含む全失敗の原因は未確定。
-- #112 は既定全件を維持し、単体専用の非既定 `RRMJapaneseUnits` を追加。対象130件と独立した StoreKit 2件を同じ SHA で検証する。ProStore 再生成は同一プロセス内。アプリ再起動は未確認。配布なし。
+- #112 は既定全件を維持し、単体専用の非既定 `RRMJapaneseUnits` を追加。最終 SHA `2ed970b0662590e42854c65253f87c9d677cd4b1` の [GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52302052696) は全5ジョブ成功（単体130、日英UI5、Files実保存/PNG再読込/OCR、購入・復元・返金、Ask to Buy）。同SHA独立レビューで重大指摘なし、#115 マージ済み。ProStore 再生成は同一プロセス内。実アプリ再起動・実機は未確認、配布はこれから。
 
 ## 次にやること
 
-1. #112 の最新headで全単体・日英UI・Files再読込と独立レビューを確認する。ピッカー表示だけでは保存成功としない。結果は #106・#112 に記録。実機目視、Apple側の履歴・署名・配布先確認は未完了。申請案は [日英メモ](docs/recap-qa.md) を参照。
-2. リポジトリの `MARKETING_VERSION` / ビルド番号を、公開中の 1.2.6 と次の提出予定に合わせて更新する。
+1. #112 統合QA完了。署名済み候補を本人用TestFlightグループ（1名）へ配布し、本人の最終実機確認へ渡す。申請案は [日英メモ](docs/recap-qa.md) を参照。審査提出・公開は本人の最終GO後のみ。
+2. リポジトリの `MARKETING_VERSION` は 1.2.7 へ更新。新規アーカイブの有効ビルド番号・アプリ/Widget版数・署名・配布先を確認する。
 3. #57 の残確認（実機の Live Activity、通知、復元）を進め、完了条件を満たしたら Issue を閉じるか判断する。
 4. #47 の実機 Sandbox（新規購入・復元・キャンセル・保留・失敗）は、ユーザーが購入テストを許可したときに実施する。
 5. #72 の実機リンク確認と VoiceOver 確認を行い、残作業がなければクローズを検討する。
