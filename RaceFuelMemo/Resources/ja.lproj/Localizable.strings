@@ -145,6 +145,8 @@
 
 "recap.title" = "レースの振り返り";
 "recap.intake" = "実際の補給";
+"review.delete.problem" = "問題を削除";
+"review.delete.intake" = "補給を削除";
 "recap.problem" = "レース中の問題";
 "recap.preview" = "振り返りカードをプレビュー";
 "recap.draft" = "編集中の記録を画像に含めます。記録を残すには、この画面で「保存」を押してください。";

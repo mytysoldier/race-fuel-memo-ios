@@ -1455,7 +1455,7 @@ private struct FuelingReviewView: View {
         _entries = State(initialValue: plan.fuelingReview)
     }
 
-    private var orderedIDs: [UUID] {
+    private var orderedEntries: [FuelingReviewEntry] {
         entries.sorted {
             switch ($0.distanceKm, $1.distanceKm) {
             case let (a?, b?): return a == b ? $0.id.uuidString < $1.id.uuidString : a < b
@@ -1463,24 +1463,40 @@ private struct FuelingReviewView: View {
             case (nil, _?): return false
             case (nil, nil): return $0.id.uuidString < $1.id.uuidString
             }
-        }.map(\.id)
+        }
+    }
+
+    // A disappearing row must never read or edit the next entry at its old index.
+    private func binding(for entry: FuelingReviewEntry) -> Binding<FuelingReviewEntry> {
+        Binding(
+            get: { entries.first { $0.id == entry.id } ?? entry },
+            set: { updated in
+                guard let index = entries.firstIndex(where: { $0.id == entry.id }) else { return }
+                entries[index] = updated
+            }
+        )
+    }
+
+    private func deleteEntries(_ ids: Set<UUID>) {
+        entries.removeAll { ids.contains($0.id) }
+        invalidIDs.subtract(ids)
     }
 
     var body: some View {
+        let ordered = orderedEntries
         NavigationStack {
             List {
                 Section {
                     Text("地点が未入力の記録は最後に表示します。")
                         .font(.footnote).foregroundStyle(.secondary)
-                    ForEach(orderedIDs, id: \.self) { id in
-                        if let index = entries.firstIndex(where: { $0.id == id }) {
-                            FuelingReviewRow(entry: $entries[index], raceDistance: plan.distanceKm, invalidIDs: $invalidIDs)
+                    ForEach(ordered) { entry in
+                        FuelingReviewRow(entry: binding(for: entry), raceDistance: plan.distanceKm,
+                                         invalidIDs: $invalidIDs) {
+                            deleteEntries([entry.id])
                         }
                     }
                     .onDelete { offsets in
-                        let ids = offsets.map { orderedIDs[$0] }
-                        entries.removeAll { ids.contains($0.id) }
-                        invalidIDs.subtract(ids)
+                        deleteEntries(Set(offsets.map { ordered[$0].id }))
                     }
                     Button("問題を追加", systemImage: "exclamationmark.triangle") {
                         entries.append(FuelingReviewEntry(kind: .problem))
@@ -1542,13 +1558,24 @@ private struct FuelingReviewRow: View {
     @Binding var entry: FuelingReviewEntry
     let raceDistance: Double
     @Binding var invalidIDs: Set<UUID>
+    let onDelete: () -> Void
     @State private var distanceText = ""
     @State private var invalidDistance = false
 
     var body: some View {
         VStack(alignment: .leading) {
-            Label(entry.kind.title, systemImage: entry.kind == .problem ? "exclamationmark.triangle" : "drop")
-                .font(.headline)
+            HStack {
+                Label(entry.kind.title, systemImage: entry.kind == .problem ? "exclamationmark.triangle" : "drop")
+                    .font(.headline)
+                Spacer()
+                Button(role: .destructive, action: onDelete) {
+                    Image(systemName: "trash")
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(entry.kind == .problem ? Text("review.delete.problem") : Text("review.delete.intake"))
+            }
             TextField(entry.kind == .problem ? String(localized: "例：足攣り、失速") : String(localized: "例：ジェル、水"), text: $entry.details)
             HStack {
                 Text("地点（km）")

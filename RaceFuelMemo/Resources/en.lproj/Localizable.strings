@@ -644,6 +644,8 @@
 
 "recap.title" = "Race recap";
 "recap.intake" = "Actual fueling";
+"review.delete.problem" = "Delete problem";
+"review.delete.intake" = "Delete fueling entry";
 "recap.problem" = "Race issues";
 "recap.preview" = "Preview race recap";
 "recap.draft" = "The image includes unsaved edits. Tap Save on this screen to keep your entries.";
