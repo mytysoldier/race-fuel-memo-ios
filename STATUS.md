@@ -33,8 +33,8 @@
 
 ## 進行中の作業 / 主なオープンIssue
 
-- #117（#106 実機QA）問題・補給の各行に削除ボタンを追加。スワイプも維持。実装・テストの最終コミットは `af98a9b76f68956b3fff4b8f3d530dd2fb5f0966`。この記録を含む最新head SHAと `@codex review` 依頼は [対象PR](https://github.com/mytysoldier/race-fuel-memo-ios/pulls?q=is%3Apr+head%3Afix%2F117-review-delete) の本文・コメントを参照。独立レビュー結果は未確認。
-- #117 検証は Linux で差分の空白チェックと日英の削除ラベル照合に成功。既存Actionsは #112 ブランチ限定。macOS CIでDebugビルド、`testFreeReviewDeleteAndSave`（無料・地点エラー解除・保存）、`testReviewDeletePreviewAndCancelEnglish`（未保存プレビュー・取消）の実行が必要。いずれも未実施。
+- #117（#106 実機QA）問題・補給の各行に削除ボタンを追加。スワイプも維持。実装・テストの最終コミットは `af98a9b76f68956b3fff4b8f3d530dd2fb5f0966`。[PR #118](https://github.com/mytysoldier/race-fuel-memo-ios/pull/118) の `a430525` は独立レビュー指摘なし（Dot確認）。CI追加後の最新headと再レビュー依頼はPRを参照。
+- #117 検証は Linux で差分の空白チェックと日英の削除ラベル照合に成功。#112 専用CIはスキップ。[#117 専用macOS CI](https://github.com/mytysoldier/race-fuel-memo-ios/actions/workflows/review-delete.yml) でDebugビルドと `testFreeReviewDeleteAndSave`、`testReviewDeletePreviewAndCancelEnglish` を実行し、xcresultで成功2・失敗0・スキップ0を確認する。
 - #106（12/28 GO）Pro振り返りカード。#110 で単一レースの目標と補給・問題の記録から1枚PNGを生成する処理とテストを追加。実ゴールタイムは未保存のため実タイム・差は省略。一般メモは出力しない。
 - #111 で補給の振り返りからProプレビュー・ファイル保存・共有を追加。編集中の記録を使用し、レース保存は従来どおり別操作。検証結果と独立レビューは対象PRの最新headで確認。実機、実購入、審査・公開状態は未確認。
 
