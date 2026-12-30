@@ -292,3 +292,26 @@ private func allReuseIDs(_ plan: RacePlan) -> [UUID] {
     let decoded = try JSONDecoder().decode([PreRaceActivity].self, from: JSONEncoder().encode(combined))
     #expect(decoded == combined)
 }
+
+
+@Test func duplicatePreservesPrivatePreparationButReusableTemplateDoesNotCopyIt() throws {
+    // Arrange
+    let start = Date(timeIntervalSince1970: 1_800_000_000)
+    var source = RacePlan(name: "Original", raceDate: start, startTime: start,
+        distanceKm: 10, targetHours: 1, targetMinutes: 0, gelCount: 1,
+        privatePreparationMemo: "Private restroom")
+    source.checklistItems = WinterRainPreparationPreset.cold.addingExamples(to: source.checklistItems)
+    let destination = RacePlan(name: "Destination", raceDate: start, startTime: start,
+        distanceKm: 10, targetHours: 1, targetMinutes: 0, gelCount: 1,
+        privatePreparationMemo: "Own note")
+    // Act
+    var duplicate = source.duplicated()
+    let template = RacePlanTemplate(name: "Weather", source: source)
+    let reused = try template.applying(to: destination, components: [.checklist])
+    // Assert
+    #expect(duplicate.privatePreparationMemo == source.privatePreparationMemo)
+    duplicate.privatePreparationMemo = "Edited"
+    #expect(source.privatePreparationMemo == "Private restroom")
+    #expect(reused.privatePreparationMemo == destination.privatePreparationMemo)
+    #expect(reused.checklistItems.map(\.title) == source.checklistItems.map(\.title))
+}

@@ -8,6 +8,7 @@ struct RaceDetailView: View {
     @Environment(\.openURL) private var openURL
     @State private var isShowingReminderSettings = false
     @State private var isShowingChecklistEditor = false
+    @State private var isShowingWeatherPreparation = false
     @State private var isShowingActivitiesEditor = false
     @State private var isShowingFuelingReview = false
     @State private var isShowingRaceDay = false
@@ -251,6 +252,17 @@ struct RaceDetailView: View {
                 }
             }
 
+            Section("preparation.weather.title") {
+                if !currentRacePlan.privatePreparationMemo.isEmpty {
+                    Text(currentRacePlan.privatePreparationMemo)
+                }
+                Button("preparation.weather.edit", systemImage: "cloud.sun.rain") {
+                    isShowingWeatherPreparation = true
+                }
+                .accessibilityIdentifier("weather.edit")
+                Text("preparation.weather.private").font(.footnote).foregroundStyle(.secondary)
+            }
+
             Section(String(localized: "race_detail.section.checklist")) {
                 ForEach(currentRacePlan.checklistItems.sorted(by: { $0.order < $1.order })) { checklistItem in
                     VStack(alignment: .leading, spacing: 4) {
@@ -437,6 +449,14 @@ struct RaceDetailView: View {
                                     defaultDate: currentRacePlan.startTime) { activities in
                 guard var updated = racePlanStore.racePlans.first(where: { $0.id == currentRacePlan.id }) else { return false }
                 updated.preRaceActivities = activities
+                return racePlanStore.updateRacePlan(updated)
+            }
+        }
+        .sheet(isPresented: $isShowingWeatherPreparation) {
+            WinterRainPreparationEditor(plan: currentRacePlan) { items, memo in
+                guard var updated = racePlanStore.racePlans.first(where: { $0.id == currentRacePlan.id }) else { return false }
+                updated.checklistItems = items
+                updated.privatePreparationMemo = memo
                 return racePlanStore.updateRacePlan(updated)
             }
         }

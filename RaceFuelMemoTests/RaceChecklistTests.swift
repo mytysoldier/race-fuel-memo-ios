@@ -117,3 +117,20 @@ import Testing
     #expect(!item.isRequired)
     #expect(item.dueTiming == nil)
 }
+
+@Test func weatherPresetsPreserveExistingItemsAndDoNotDuplicateAcrossLanguages() {
+    // Arrange
+    let existing = ChecklistItem(title: "  GLOVES ", isChecked: true, order: 9, category: "gear")
+    let original = [existing]
+    // Act
+    let cold = WinterRainPreparationPreset.cold.addingExamples(to: original)
+    let both = WinterRainPreparationPreset.rain.addingExamples(to: cold)
+    let repeated = WinterRainPreparationPreset.rain.addingExamples(
+        to: WinterRainPreparationPreset.cold.addingExamples(to: both))
+    // Assert
+    #expect(both.first == existing)
+    #expect(both.count == 5)
+    #expect(both == repeated)
+    #expect(both.dropFirst().allSatisfy { !$0.isChecked && !$0.isRequired && $0.dueDate == nil && $0.dueTiming == nil })
+    #expect(both.map(\.order) == [9, 10, 11, 12, 13])
+}

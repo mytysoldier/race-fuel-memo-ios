@@ -157,4 +157,5 @@ struct RaceCreationDraft: Codable, Equatable {
     /// Persist the advanced edit marker across relaunch, without altering input.
     /// Older drafts have no marker and remain readable.
     var editedProFeature: ProFeature? = nil
+    var privatePreparationMemo: String? = nil
 }

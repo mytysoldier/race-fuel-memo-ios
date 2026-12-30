@@ -133,6 +133,7 @@ extension RacePlan {
             name: String(format: String(localized: "race.copy_name"), name), raceDate: raceDate, startTime: startTime,
             distanceKm: distanceKm, targetHours: targetHours, targetMinutes: targetMinutes,
             gelCount: gelCount, gelNames: gelNames ?? [], memo: memo,
+            privatePreparationMemo: privatePreparationMemo,
             checklistItems: checklistItems.map {
                 ChecklistItem(title: $0.title, order: $0.order, category: $0.category,
                               isRequired: $0.isRequired, dueDate: $0.dueDate, dueTiming: $0.dueTiming)

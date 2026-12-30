@@ -336,3 +336,22 @@ private final class FixedPaperRaceCardPrintRenderer: RaceCardPrintRenderer {
     override var paperRect: CGRect { CGRect(origin: .zero, size: RaceCardRenderer.pageSize) }
     override var printableRect: CGRect { CGRect(x: 40, y: 60, width: 515, height: 600) }
 }
+
+@Test func privateWeatherPreparationNeverAppearsInSharedCards() throws {
+    // Arrange
+    var plan = cardRace()
+    let secret = "PRIVATE_RESTROOM_AND_AID"
+    plan.privatePreparationMemo = secret
+    plan.fuelingReview = [FuelingReviewEntry(kind: .intake, details: "Shared intake")]
+    // Act
+    let runner = try RaceCardDocument(plan: plan, pacePlanID: nil, audience: .runner)
+    let supporter = try RaceCardDocument(plan: plan, pacePlanID: nil, audience: .supporter)
+    let recap = try #require(RaceRecapCard(plan: plan))
+    // Assert
+    for card in [runner, supporter] {
+        let text = card.sections.flatMap(\.lines).joined()
+        #expect(!text.contains(secret))
+        #expect(text.contains(plan.memo))
+    }
+    #expect(!recap.sections.flatMap(\.lines).joined().contains(secret))
+}

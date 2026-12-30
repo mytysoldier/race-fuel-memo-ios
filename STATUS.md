@@ -1,26 +1,26 @@
 # Running Race Mate 開発状況
 
-- 最終更新: 2026-12-29 (JST)
+- 最終更新: 2026-12-30 (JST)
 - 対象: iOSアプリ Running Race Mate（リポジトリ `mytysoldier/race-fuel-memo-ios`）
 
 ## 公開・審査ステータス
 
 | 項目 | 内容 |
 | --- | --- |
-| App Store公開中バージョン | **1.2.6**（日本・米国の公開ページおよび iTunes Lookup で確認。`currentVersionReleaseDate` は 2026-12-13 16:27 JST） |
+| App Store公開中バージョン | **1.2.7**（12/30 14:38 JST 日本の公開ページ、18:08 JST App Store Connect の公開バージョン 1.2.7 (3) を確認） |
 | 公開URL | https://apps.apple.com/jp/app/running-race-mate/id6790132508 |
-| 1.2.6の更新内容（ストア表示） | Proに Race Day を追加。通過地点・補給・関門の予定確認と Live Activity。距離入力の誤りを確認画面から修正しやすくした |
-| 直前の公開版 | 1.2.5（2026-12-07公開）。入力案内と補給説明の改善、「ランの足あと」への案内 |
-| リポジトリ内バージョン | `MARKETING_VERSION = 1.2.7`、`CURRENT_PROJECT_VERSION = 1`（アプリとWidgetが継承するリリース候補。Xcode Cloudで新規ビルド番号を設定） |
-| 審査・公開 | 2026-12-29 JST に App Store Connect で公開中1.2.6（Ready for Distribution）を確認。#117 によると 1.2.7 (2) は本人用TestFlightで実機確認中。1.2.7 は未提出・未公開。審査提出と公開は本人の最終判断後のみ。 |
+| 1.2.6の更新内容（前回確認時のストア表示） | Proに Race Day を追加。通過地点・補給・関門の予定確認と Live Activity。距離入力の誤りを確認画面から修正しやすくした |
+| 過去の公開版 | 1.2.6（2026-12-13公開）。1.2.5（2026-12-07公開）は入力案内と補給説明の改善、「ランの足あと」への案内 |
+| リポジトリ内バージョン | `MARKETING_VERSION = 1.2.8`、`CURRENT_PROJECT_VERSION = 1`（PR #121 の候補。アプリとWidgetが継承する版番号） |
+| 審査・公開 | 12/30 JST に 1.2.7 (3) 公開を確認。1.2.8 (1) は本人限定TestFlight候補で、署名・配布・実機確認は未完了。審査提出と公開は本人の最終判断後のみ。12/29時点では1.2.6公開、1.2.7 (2) 本人用TestFlight確認中だった。 |
 | GitHub | #110・#111 は #113・#114 でマージ済み。#112 統合QAは #115 でマージ済み（c303f1668b5eff55b860af27b8359c544a77ac05）、内部配布・申請準備は継続。 |
 
 ### バージョン差分
 
-- 公開ストアは **1.2.6**、リポジトリの `MARKETING_VERSION` は次の候補 **1.2.7**。公開版と候補版は別。
+- 公開ストアは **1.2.7**、PR #121 の `MARKETING_VERSION` は次の候補 **1.2.8**。公開版と候補版は別。
 - 1.2.2 以降の提出では、アーカイブ時にバージョンを指定し、ソース上の `MARKETING_VERSION` を上げていない運用が続いていた（例: PR #105 で署名付き 1.2.6 (1) アーカイブを作成）。
 - 依頼時点の共有では「ストア公開中は 1.2.5」とあったが、2026-12-20 の公開情報では 1.2.6。
-- 1.2.7 (2) の実機QAで #117 を検出。修正版の配布は未実施。
+- 1.2.7 (2) の実機QAで #117 を検出した（12/29時点では修正版の配布未実施）。
 
 ## 課金状態
 
@@ -32,6 +32,8 @@
 - 実機 Sandbox の新規購入・異常系は #47 で未完了。購入テストは従来のユーザー指示により実施していない記録がある。
 
 ## 進行中の作業 / 主なオープンIssue
+
+- [#108](https://github.com/mytysoldier/race-fuel-memo-ios/issues/108)（12/30 GO）冬・雨レース支度。子Issue #120、[PR #121](https://github.com/mytysoldier/race-fuel-memo-ios/pull/121) で任意の持ち物例と非共有の個人用メモを追加。旧保存・下書き互換、重複、無料画面の保存・再起動、カード非出力、複製保持を検証。実装head `4ca3af545ad76c68b637b561b0531197bbf41efd` の [QA証跡](https://github.com/mytysoldier/race-fuel-memo-ios/pull/121#issuecomment-8216103085) は Debugビルド、Swift Testing 74件・XCTest 22件・無料UI 1件成功。GitHub Actions 2件は対象外でSKIPPED。今回のSTATUS修正後のheadに対する独立再レビュー、条件付きマージ、署名と本人限定配布は未完了。
 
 - #117（#106 実機QA）問題・補給の各行に削除ボタンを追加。スワイプも維持。実装・テストの最終コミットは `af98a9b76f68956b3fff4b8f3d530dd2fb5f0966`。[PR #118](https://github.com/mytysoldier/race-fuel-memo-ios/pull/118) の `a430525` は独立レビュー指摘なし（Dot確認）。CI追加後の最新headと再レビュー依頼はPRを参照。
 - #117 検証は Linux で差分の空白チェックと日英の削除ラベル照合に成功。#112 専用CIはスキップ。[#117 専用macOS CI](https://github.com/mytysoldier/race-fuel-memo-ios/actions/workflows/review-delete.yml) でDebugビルドと `testFreeReviewDeleteAndSave`、`testReviewDeletePreviewAndCancelEnglish` を実行し、xcresultで成功2・失敗0・スキップ0を確認する。
@@ -73,6 +75,8 @@
 - #112 は既定全件を維持し、単体専用の非既定 `RRMJapaneseUnits` を追加。最終 SHA `2ed970b0662590e42854c65253f87c9d677cd4b1` の [GitHub Actions](https://github.com/mytysoldier/race-fuel-memo-ios/actions/runs/52302052696) は全5ジョブ成功（単体130、日英UI5、Files実保存/PNG再読込/OCR、購入・復元・返金、Ask to Buy）。同SHA独立レビューで重大指摘なし、#115 マージ済み。ProStore 再生成は同一プロセス内。実アプリ再起動・実機は未確認、配布はこれから。
 
 ## 次にやること
+
+- #108：PR #121 の最新headでレビュー・適用する検証・マージ条件を確認し、1.2.8 (1) の統合候補の署名・本人限定配布を進める。公開・審査提出は本人の最終判断後のみ。以下は12/29時点の他作業の記録。
 
 1. Dot が #117 の最新headで独立レビューと必要なCI結果を確認し、マージ・配布を管理する。
 2. 修正版の実機確認後、申請案は [日英メモ](docs/recap-qa.md) を参照。審査提出・公開は本人の最終GO後のみ。
