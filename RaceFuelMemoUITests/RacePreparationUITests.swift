@@ -629,7 +629,7 @@ final class RacePreparationUITests: XCTestCase {
         XCTAssertNotEqual(app.textFields["creation.name"].value as? String, "Warning race")
     }
 
-    func testFreeWeatherPrepSavesAndRestoresNoDuplicateExamples() {
+    func testFreeWeatherPrepSavesAndRestores() {
         app.launchArguments.append("--preparation-fixture")
         app.launchArguments.removeAll { $0 == "--pro-ui-testing" }
         app.launch()
@@ -646,10 +646,11 @@ final class RacePreparationUITests: XCTestCase {
         app.launch()
         tap(app.staticTexts["Warning race"])
         tap(app.buttons["weather.edit"])
-        let gloves = app.switches.matching(NSPredicate(format: "label == %@", "手袋"))
-        tap(gloves.firstMatch)
-        XCTAssertEqual(gloves.count, 1)
+        let note = app.descendants(matching: .any)["weather.note"].firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 10))
+        XCTAssertTrue((note.value as? String ?? "").contains("スタート前のトイレ"))
         XCTAssertFalse(app.buttons["weather.insertNote"].exists)
+        // Duplicates are checked in the focused model test, independently of lazy list scrolling.
         tap(app.buttons["キャンセル"])
     }
 
