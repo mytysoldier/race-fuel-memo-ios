@@ -87,7 +87,8 @@ final class RacePreparationTests: XCTestCase {
         let suite = "RacePreparationTests.\(UUID())"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
-        let draft = draft()
+        var draft = draft()
+        draft.privatePreparationMemo = "private rain note"
         let store = RaceCreationDraftStore(defaults: defaults)
         store.save(draft)
         let restored = RaceCreationDraftStore(defaults: defaults)

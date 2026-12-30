@@ -11,6 +11,8 @@ struct RacePlan: Identifiable, Codable, Equatable {
     var gelCount: Int
     var gelNames: [String]?
     var memo: String
+    /// Private race-day preparation. Never included in shared card output.
+    var privatePreparationMemo: String
     var checklistItems: [ChecklistItem]
     var checklistNotificationsEnabled: Bool
     var checkpoints: [RaceCheckpoint]
@@ -33,6 +35,7 @@ struct RacePlan: Identifiable, Codable, Equatable {
         gelCount: Int,
         gelNames: [String] = [],
         memo: String = "",
+        privatePreparationMemo: String = "",
         checklistItems: [ChecklistItem] = RacePlan.defaultChecklistItems,
         checklistNotificationsEnabled: Bool = false,
         checkpoints: [RaceCheckpoint] = [],
@@ -51,6 +54,7 @@ struct RacePlan: Identifiable, Codable, Equatable {
         self.gelCount = gelCount
         self.gelNames = gelNames
         self.memo = memo
+        self.privatePreparationMemo = privatePreparationMemo
         self.checklistItems = checklistItems
         self.checklistNotificationsEnabled = checklistNotificationsEnabled
         self.checkpoints = checkpoints
@@ -65,7 +69,7 @@ struct RacePlan: Identifiable, Codable, Equatable {
 
     private enum CodingKeys: String, CodingKey {
         case id, name, raceDate, startTime, distanceKm, targetHours, targetMinutes
-        case gelCount, gelNames, memo, checklistItems, checklistNotificationsEnabled, checkpoints, pacePlans
+        case gelCount, gelNames, memo, privatePreparationMemo, checklistItems, checklistNotificationsEnabled, checkpoints, pacePlans
         case selectedPacePlanID, fuelingEvents, courseElevation, courseAdjustments, preRaceActivities, fuelingReview
     }
 
@@ -83,6 +87,7 @@ struct RacePlan: Identifiable, Codable, Equatable {
         gelCount = try values.decodeIfPresent(Int.self, forKey: .gelCount) ?? 0
         gelNames = try values.decodeIfPresent([String].self, forKey: .gelNames)
         memo = try values.decodeIfPresent(String.self, forKey: .memo) ?? ""
+        privatePreparationMemo = try values.decodeIfPresent(String.self, forKey: .privatePreparationMemo) ?? ""
         checklistItems = try values.decodeIfPresent([ChecklistItem].self, forKey: .checklistItems) ?? []
         checklistNotificationsEnabled = try values.decodeIfPresent(Bool.self, forKey: .checklistNotificationsEnabled) ?? false
         pacePlans = try values.decodeIfPresent([RacePacePlan].self, forKey: .pacePlans) ?? []

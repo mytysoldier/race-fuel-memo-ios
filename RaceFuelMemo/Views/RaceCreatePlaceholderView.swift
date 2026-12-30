@@ -17,6 +17,7 @@ struct RaceCreatePlaceholderView: View {
     @State private var targetMinutes = 0
     @State private var gels = [GelDraft(name: String(format: String(localized: "fuel.default_name"), 1))]
     @State private var memo = ""
+    @State private var privatePreparationMemo = ""
     @State private var checkpoints: [RaceCheckpoint] = []
     @State private var pacePlans: [RacePacePlan] = []
     @State private var courseElevation: CourseElevationProfile?
@@ -55,6 +56,7 @@ struct RaceCreatePlaceholderView: View {
             _targetMinutes = State(initialValue: draft.targetMinutes)
             _gels = State(initialValue: draft.gelNames.map { GelDraft(name: $0) })
             _memo = State(initialValue: draft.memo)
+            _privatePreparationMemo = State(initialValue: draft.privatePreparationMemo ?? "")
             _checkpoints = State(initialValue: draft.checkpoints)
             _pacePlans = State(initialValue: draft.pacePlans)
             _selectedPacePlanID = State(initialValue: draft.selectedPacePlanID)
@@ -83,6 +85,7 @@ struct RaceCreatePlaceholderView: View {
                     name: $0 < (plan.gelNames?.count ?? 0) ? plan.gelNames![$0] : String(format: String(localized: "fuel.default_name"), $0 + 1))
             })
         _memo = State(initialValue: plan.memo)
+        _privatePreparationMemo = State(initialValue: plan.privatePreparationMemo)
         _checkpoints = State(initialValue: plan.checkpoints)
         _pacePlans = State(initialValue: plan.pacePlans)
         _courseElevation = State(initialValue: plan.courseElevation)
@@ -325,7 +328,8 @@ struct RaceCreatePlaceholderView: View {
             selectedPacePlanID: selectedPacePlanID, fuelingEvents: fuelingEvents,
             checklistItems: checklistItems,
             checklistNotificationsEnabled: checklistNotificationsEnabled,
-            step: step, isGuided: isGuided, editedProFeature: editedProFeature)
+            step: step, isGuided: isGuided, editedProFeature: editedProFeature,
+            privatePreparationMemo: privatePreparationMemo)
     }
 
     private var reuseSection: some View {
@@ -486,6 +490,7 @@ struct RaceCreatePlaceholderView: View {
             ProFeatureButton(feature: .customChecklist, title: "項目・期限・テンプレートを編集", systemImage: "checklist") {
                 isShowingChecklistEditor = true
             }
+            WinterRainPreparationFields(items: $checklistItems, memo: $privatePreparationMemo)
             ForEach($checklistItems) { $item in
                 Toggle(item.title, isOn: $item.isChecked)
             }
@@ -557,6 +562,7 @@ struct RaceCreatePlaceholderView: View {
             startTime: raceStartDateTime,
             distanceKm: selectedDistanceKm, targetHours: targetHours, targetMinutes: targetMinutes,
             gelCount: gels.count, gelNames: gels.map(\.name), memo: trimmedMemo,
+            privatePreparationMemo: privatePreparationMemo,
             checklistItems: checklistItems,
             checklistNotificationsEnabled: checklistNotificationsEnabled,
             checkpoints: checkpoints, pacePlans: pacePlans,
@@ -670,4 +676,79 @@ private struct EmptyRacePlanStorage: RacePlanStorage {
     }
 
     func saveRacePlans(_ racePlans: [RacePlan]) {}
+}
+
+/// Reuses the existing checklist and a deliberately non-shared planning note.
+struct WinterRainPreparationFields: View {
+    @Binding var items: [ChecklistItem]
+    @Binding var memo: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("preparation.weather.title").font(.headline)
+            Text("preparation.weather.help").font(.footnote).foregroundStyle(.secondary)
+            Button("preparation.weather.cold") {
+                items = WinterRainPreparationPreset.cold.addingExamples(to: items)
+            }
+            .accessibilityIdentifier("weather.cold")
+            Button("preparation.weather.rain") {
+                items = WinterRainPreparationPreset.rain.addingExamples(to: items)
+            }
+            .accessibilityIdentifier("weather.rain")
+            if memo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Button("preparation.weather.insert_note") {
+                    memo = String(localized: "preparation.weather.note_template")
+                }
+                .accessibilityIdentifier("weather.insertNote")
+            }
+            TextField("preparation.weather.note", text: $memo, axis: .vertical)
+                .lineLimit(4...8)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("weather.note")
+            Text("preparation.weather.private").font(.footnote).foregroundStyle(.secondary)
+        }
+        .buttonStyle(.bordered)
+    }
+}
+
+struct WinterRainPreparationEditor: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var items: [ChecklistItem]
+    @State private var memo: String
+    @State private var showSaveError = false
+    let onSave: ([ChecklistItem], String) -> Bool
+
+    init(plan: RacePlan, onSave: @escaping ([ChecklistItem], String) -> Bool) {
+        _items = State(initialValue: plan.checklistItems)
+        _memo = State(initialValue: plan.privatePreparationMemo)
+        self.onSave = onSave
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                WinterRainPreparationFields(items: $items, memo: $memo)
+                Section("チェックリスト") {
+                    ForEach($items) { $item in
+                        Toggle(item.title, isOn: $item.isChecked)
+                    }
+                }
+            }
+            .navigationTitle("preparation.weather.title")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("キャンセル") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("保存") {
+                        if onSave(items, memo) { dismiss() } else { showSaveError = true }
+                    }
+                    .accessibilityIdentifier("weather.save")
+                }
+            }
+            .alert("preparation.weather.save_error", isPresented: $showSaveError) {
+                Button("OK", role: .cancel) {}
+            }
+        }
+    }
 }

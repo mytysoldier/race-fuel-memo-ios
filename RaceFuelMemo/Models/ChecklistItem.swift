@@ -85,3 +85,39 @@ enum ChecklistDueTiming: String, CaseIterable, Codable {
         }
     }
 }
+
+/// Optional examples, not weather detection or recommendations.
+enum WinterRainPreparationPreset: CaseIterable {
+    case cold, rain
+
+    private var examples: [(ja: String, en: String, key: String)] {
+        switch self {
+        case .cold:
+            [("手袋", "Gloves", "preparation.weather.gloves"),
+             ("防寒着", "Warm layer", "preparation.weather.warm_layer"),
+             ("待機用の上着", "Pre-start jacket", "preparation.weather.start_jacket")]
+        case .rain:
+            [("雨具", "Rain gear", "preparation.weather.rain_gear"),
+             ("着替え用の乾いた服", "Dry change of clothes", "preparation.weather.dry_clothes")]
+        }
+    }
+
+    func addingExamples(to items: [ChecklistItem]) -> [ChecklistItem] {
+        var result = items
+        var titles = Set(items.map { Self.normalized($0.title) })
+        for example in examples {
+            let title = String(localized: String.LocalizationValue(example.key))
+            let aliases = [example.ja, example.en, title].map(Self.normalized)
+            guard titles.isDisjoint(with: aliases) else { continue }
+            result.append(ChecklistItem(title: title, order: (result.map(\.order).max() ?? -1) + 1,
+                                        category: ChecklistCategory.gear.rawValue))
+            titles.formUnion(aliases)
+        }
+        return result
+    }
+
+    private static func normalized(_ title: String) -> String {
+        title.trimmingCharacters(in: .whitespacesAndNewlines).folding(
+            options: [.caseInsensitive, .widthInsensitive], locale: nil)
+    }
+}

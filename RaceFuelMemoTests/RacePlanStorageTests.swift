@@ -244,3 +244,26 @@ private struct LegacyChecklistFixture: Encodable {
     let decoded = try JSONDecoder().decode(RacePlan.self, from: JSONSerialization.data(withJSONObject: object))
     #expect(decoded.fuelingReview.isEmpty)
 }
+
+@Test func privatePreparationRoundTripsAndLegacyDefaultsEmpty() throws {
+    // Arrange
+    let suite = "weather-preparation-\(UUID())"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let storage = UserDefaultsRacePlanStorage(userDefaults: defaults)
+    let start = Date(timeIntervalSince1970: 1_800_000_000)
+    var plan = RacePlan(name: "Test", raceDate: start, startTime: start, distanceKm: 10,
+        targetHours: 1, targetMinutes: 0, gelCount: 1, memo: "Shared", privatePreparationMemo: "Private restroom")
+    plan.checklistItems = WinterRainPreparationPreset.cold.addingExamples(to: plan.checklistItems)
+    // Act
+    try storage.saveRacePlans([plan])
+    let reloaded = try UserDefaultsRacePlanStorage(userDefaults: defaults).loadRacePlans()
+    var legacy = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(plan)) as? [String: Any])
+    legacy.removeValue(forKey: "privatePreparationMemo")
+    let old = try JSONDecoder().decode(RacePlan.self, from: JSONSerialization.data(withJSONObject: legacy))
+    // Assert
+    #expect(reloaded == [plan])
+    #expect(old.privatePreparationMemo.isEmpty)
+    #expect(old.memo == plan.memo)
+    #expect(old.checklistItems == plan.checklistItems)
+}

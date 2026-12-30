@@ -152,3 +152,20 @@
 "recap.draft" = "編集中の記録を画像に含めます。記録を残すには、この画面で「保存」を押してください。";
 "recap.empty" = "補給または問題の内容か地点を入力すると、カードを作成できます。";
 "recap.notice" = "レース名と補給・問題の記録が画像に含まれます。共有前に内容をご確認ください。";
+
+/* Optional winter/rain race preparation */
+"preparation.weather.title" = "冬・雨レース支度";
+"preparation.weather.help" = "必要なときだけ例を追加できます。時間・場所・補給内容は自分で決め、メモを編集してください。";
+"preparation.weather.cold" = "寒い日の持ち物例を追加";
+"preparation.weather.rain" = "雨の日の持ち物例を追加";
+"preparation.weather.gloves" = "手袋";
+"preparation.weather.warm_layer" = "防寒着";
+"preparation.weather.start_jacket" = "待機用の上着";
+"preparation.weather.rain_gear" = "雨具";
+"preparation.weather.dry_clothes" = "着替え用の乾いた服";
+"preparation.weather.insert_note" = "計画メモの例を入れる";
+"preparation.weather.note_template" = "スタート前のトイレ（時間・場所）：\nコース上のトイレ（地点・時間）：\n温かいエイド（地点・補給内容）：";
+"preparation.weather.note" = "個人用の計画メモ（任意）";
+"preparation.weather.private" = "このメモはRace Cardや振り返りカードに出力されません。";
+"preparation.weather.edit" = "冬・雨レース支度を編集";
+"preparation.weather.save_error" = "支度を保存できませんでした";

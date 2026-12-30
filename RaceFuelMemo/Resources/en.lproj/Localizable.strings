@@ -651,3 +651,20 @@
 "recap.draft" = "The image includes unsaved edits. Tap Save on this screen to keep your entries.";
 "recap.empty" = "Enter a detail or distance for a fueling entry or race issue to create a card.";
 "recap.notice" = "The image includes the race name and your fueling and issue entries. Check the preview before sharing.";
+
+/* Optional winter/rain race preparation */
+"preparation.weather.title" = "Cold & rainy race prep";
+"preparation.weather.help" = "Add examples only when needed. Edit the note with your own times, locations and fuel choices.";
+"preparation.weather.cold" = "Add cold-weather gear";
+"preparation.weather.rain" = "Add rainy-weather gear";
+"preparation.weather.gloves" = "Gloves";
+"preparation.weather.warm_layer" = "Warm layer";
+"preparation.weather.start_jacket" = "Pre-start jacket";
+"preparation.weather.rain_gear" = "Rain gear";
+"preparation.weather.dry_clothes" = "Dry change of clothes";
+"preparation.weather.insert_note" = "Insert planning note example";
+"preparation.weather.note_template" = "Pre-start restroom (time/place):\nOn-course restroom (location/time):\nWarm aid station (location/fuel):";
+"preparation.weather.note" = "Private planning note (optional)";
+"preparation.weather.private" = "This note is excluded from Race Card and recap card output.";
+"preparation.weather.edit" = "Edit cold & rainy race prep";
+"preparation.weather.save_error" = "Could not save race prep";

@@ -629,6 +629,30 @@ final class RacePreparationUITests: XCTestCase {
         XCTAssertNotEqual(app.textFields["creation.name"].value as? String, "Warning race")
     }
 
+    func testFreeWeatherPrepSavesAndRestoresNoDuplicateExamples() {
+        app.launchArguments.append("--preparation-fixture")
+        app.launchArguments.removeAll { $0 == "--pro-ui-testing" }
+        app.launch()
+        tap(app.staticTexts["Warning race"])
+        tap(app.buttons["weather.edit"])
+        tap(app.buttons["weather.cold"])
+        tap(app.buttons["weather.cold"])
+        tap(app.buttons["weather.rain"])
+        tap(app.buttons["weather.insertNote"])
+        tap(app.buttons["weather.save"])
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "スタート前のトイレ")).firstMatch.waitForExistence(timeout: 10))
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "--reset-ui-testing" || $0 == "--preparation-fixture" }
+        app.launch()
+        tap(app.staticTexts["Warning race"])
+        tap(app.buttons["weather.edit"])
+        let gloves = app.switches.matching(NSPredicate(format: "label == %@", "手袋"))
+        tap(gloves.firstMatch)
+        XCTAssertEqual(gloves.count, 1)
+        XCTAssertFalse(app.buttons["weather.insertNote"].exists)
+        tap(app.buttons["キャンセル"])
+    }
+
     func testPreRaceActivitiesSaveAndCancel() {
         app.launchArguments.append("--preparation-fixture")
         app.launchArguments.removeAll { $0 == "--pro-ui-testing" }
